@@ -1,0 +1,964 @@
+{
+  "title": "Ngân hàng Tự kiểm tra Hệ Điều Hành - Chương 2: Quản lý tiến trình",
+  "description": "Tổng hợp đầy đủ 65 câu hỏi trắc nghiệm lý thuyết, tính toán điều độ/Banker và bài tập code bám sát 100% Slide 04-quan_ly_tien_trinh.pdf (tr. 1–101), Khung sườn ôn tập và Ngân hàng PTIT (1.6–1.12, 2.7–2.12, 3.4–3.6, 4.1–4.5).",
+  "chapters": [
+    {
+      "id": "chuong-2-tien-trinh",
+      "name": "Chương 2: Quản lý tiến trình",
+      "sections": [
+        {
+          "id": "c2-p1",
+          "name": "Phần 2.1: Khái niệm tiến trình, 5 trạng thái, PCB & Thao tác quản lý",
+          "questions": [
+            {
+              "id": "C2_01",
+              "question": "Theo Slide 04 (tr. 4) và Câu 1.6, điểm khác biệt cơ bản giữa 'Chương trình' và 'Tiến trình' là gì?",
+              "options": [
+                "Chương trình là thực thể tĩnh, không sở hữu tài nguyên cụ thể; tiến trình là thực thể động được cấp tài nguyên để chứa tiến trình và thực hiện lệnh",
+                "Chương trình là thực thể động, sở hữu CPU; tiến trình là thực thể tĩnh lưu trên đĩa",
+                "Chương trình chỉ chạy ở chế độ nhân; tiến trình chỉ chạy ở chế độ người dùng",
+                "Chương trình và tiến trình là hai tên gọi giống hệt nhau của cùng một tệp thực thi"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 4) & Câu 1.6: Chương trình là thực thể tĩnh, không sở hữu tài nguyên cụ thể; còn Tiến trình là chương trình đang trong quá trình thực hiện — là thực thể động được cấp một số tài nguyên để chứa tiến trình và thực hiện lệnh (gồm tiến trình người dùng và tiến trình hệ thống).",
+              "tip": "Chương trình = thực thể tĩnh (chưa cấp tài nguyên); Tiến trình = thực thể động (đã tải vào bộ nhớ và được cấp tài nguyên)."
+            },
+            {
+              "id": "C2_02",
+              "question": "Trong mô hình 5 trạng thái của tiến trình (Slide 04, tr. 5–6; Câu 2.7), mũi tên chuyển trạng thái nào sau đây KHÔNG TỒN TẠI?",
+              "options": [
+                "Chạy -> Sẵn sàng (do ngắt hoặc kết quả điều độ)",
+                "Chờ đợi -> Chạy (ngay khi thao tác vào/ra vừa kết thúc)",
+                "Chạy -> Chờ đợi (do vào/ra hoặc chờ sự kiện)",
+                "Mới khởi tạo -> Sẵn sàng (sau khi tải vào bộ nhớ)"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 5–6) & Câu 2.7: Khi sự kiện vào/ra kết thúc, tiến trình từ trạng thái Chờ đợi (Blocked) PHẢI quay về trạng thái Sẵn sàng (Ready) để chờ điều độ cấp CPU, KHÔNG đi thẳng từ Chờ đợi -> Chạy.",
+              "tip": "Bẫy kinh điển: Chờ đợi (Blocked) chỉ đi lên Sẵn sàng (Ready), tuyệt đối không nhảy cóc thẳng sang Chạy (Running)!"
+            },
+            {
+              "id": "C2_03",
+              "question": "Trạng thái 'Kết thúc' (Terminated) trong mô hình 5 trạng thái của tiến trình (Slide 04, tr. 5) mô tả chính xác điều gì?",
+              "options": [
+                "Tiến trình đã xóa sạch khỏi bảng tiến trình và giải phóng hoàn toàn PCB ngay lập tức",
+                "Tiến trình đang tạm dừng chờ đọc đĩa nên chưa chạy tiếp",
+                "Tiến trình đã kết thúc việc thực hiện nhưng vẫn chưa bị xóa (HĐH còn giữ thông tin trước khi dọn hẳn)",
+                "Tiến trình vừa được khởi tạo xong và đang chờ nạp vào bộ nhớ chính"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 5) & Câu 2.7 định nghĩa nguyên văn: 'Kết thúc: tiến trình đã kết thúc việc thực hiện nhưng vẫn chưa bị xóa'.",
+              "tip": "Phân biệt: 'Kết thúc' nghĩa là đã chạy xong lệnh nhưng PCB vẫn chưa bị xóa hẳn khỏi hệ thống."
+            },
+            {
+              "id": "C2_04",
+              "question": "Khi tiến trình đang ở trạng thái 'Chạy' mà xảy ra ngắt đồng hồ (hết lượt chạy) khiến HĐH cấp CPU cho tiến trình khác, tiến trình hiện thời chuyển sang trạng thái nào?",
+              "options": [
+                "Chờ đợi (Blocked)",
+                "Mới khởi tạo (New)",
+                "Kết thúc (Terminated)",
+                "Sẵn sàng (Ready)"
+              ],
+              "correctIndex": 3,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 6): Chuyển đổi 'Chạy -> Sẵn sàng' xảy ra khi HĐH cấp phát CPU cho tiến trình khác do kết quả điều độ hoặc do ngắt xảy ra; tiến trình hiện thời không thiếu sự kiện I/O nào nên quay về Sẵn sàng chờ được cấp CPU tiếp.",
+              "tip": "Bị ngắt / mất CPU -> về Sẵn sàng (Ready). Phải chờ I/O / sự kiện -> xuống Chờ đợi (Blocked)."
+            },
+            {
+              "id": "C2_05",
+              "question": "Khối quản lý tiến trình PCB (Process Control Block) chứa các thông tin nào sau đây (Slide 04, tr. 7–8)?",
+              "options": [
+                "PID, trạng thái tiến trình, các thanh ghi CPU (con trỏ lệnh, con trỏ ngăn xếp, điều kiện/trạng thái, đa năng), thông tin điều độ, bộ nhớ, tài nguyên (file mở, I/O) và thống kê",
+                "Chỉ lưu mã nguồn C và tên file trên ổ đĩa cứng",
+                "Chỉ lưu duy nhất số định danh PID và mức độ ưu tiên",
+                "Bảng phân trang của tất cả các tiến trình khác cùng đang chạy"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 7–8): PCB lưu đầy đủ: PID, trạng thái (1 trong 5 trạng thái), nội dung thanh ghi CPU (con trỏ lệnh, con trỏ ngăn xếp, điều kiện/trạng thái, đa năng), thông tin điều độ (độ ưu tiên, vị trí hàng đợi), thông tin bộ nhớ, danh sách file mở/thiết bị I/O và thông tin thống kê.",
+              "tip": "PCB là 'hồ sơ toàn diện' của tiến trình: Định danh + Trạng thái + Thanh ghi CPU + Điều độ + Bộ nhớ + Tài nguyên + Thống kê."
+            },
+            {
+              "id": "C2_06",
+              "question": "Vì sao HĐH bắt buộc phải lưu lại nội dung các thanh ghi CPU vào trong PCB khi tiến trình bị chuyển khỏi trạng thái Chạy (Slide 04, tr. 8)?",
+              "options": [
+                "Để tiến trình khác đọc trộm kết quả tính toán của tiến trình cũ",
+                "Để khi tiến trình quay trở lại, HĐH khôi phục nội dung các thanh ghi từ PCB giúp nó thực hiện tiếp đúng từ trạng thái trước lúc dừng",
+                "Vì phần cứng CPU chỉ có 1 thanh ghi duy nhất dùng cho hàm main()",
+                "Để xóa toàn bộ ngăn xếp (stack) của tiến trình trước khi tiếp tục"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 8): Do tiến trình có thể bị chuyển khỏi trạng thái chạy để nhường CPU cho tiến trình khác, HĐH lưu thanh ghi vào PCB để khi tiến trình được chạy lại có thể khôi phục chính xác trạng thái trước lúc dừng.",
+              "tip": "Lưu thanh ghi vào PCB = 'đánh dấu trang sách đang đọc dở' để lần sau mở ra đọc tiếp không bị mất dấu."
+            },
+            {
+              "id": "C2_07",
+              "question": "HĐH tổ chức quản lý tất cả các PCB trong hệ thống như thế nào (Slide 04, tr. 9)?",
+              "options": [
+                "Gộp toàn bộ PCB của mọi tiến trình vào 1 biến số nguyên duy nhất",
+                "Chỉ lưu PCB của tiến trình đang chạy, còn các tiến trình sẵn sàng không cần PCB",
+                "Dùng bảng tiến trình chứa con trỏ tới PCB của toàn bộ tiến trình; đồng thời các PCB cùng trạng thái hoặc cùng chờ 1 tài nguyên được liên kết thành từng danh sách",
+                "Lưu toàn bộ bảng tiến trình lên thanh ghi con trỏ lệnh của CPU"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 9): HĐH dùng bảng tiến trình chứa con trỏ tới tất cả PCB; ngoài ra các PCB cùng trạng thái (Đang chạy, Sẵn sàng, Chờ đọc đĩa...) hoặc cùng chờ 1 tài nguyên được nối thành danh sách liên kết.",
+              "tip": "Quản lý PCB có 2 tầng: Bảng tiến trình (trỏ tới tất cả) + Danh sách liên kết theo từng trạng thái/tài nguyên chờ."
+            },
+            {
+              "id": "C2_08",
+              "question": "Theo Slide 04 (tr. 10–11) và Câu 1.7, phát biểu nào sau đây KHÔNG ĐÚNG về thao tác tạo mới và kết thúc tiến trình?",
+              "options": [
+                "Khi tạo mới tiến trình, HĐH gán PID, tạo ô trong bảng tiến trình, tạo không gian nhớ, khởi tạo PCB và liên kết PCB vào danh sách quản lý",
+                "Tiến trình kết thúc bình thường khi tự gọi lời gọi hệ thống `exit()`",
+                "Tiến trình bị kết thúc cưỡng bức trong trường hợp thực hiện lâu hơn thời gian giới hạn hoặc yêu cầu nhiều bộ nhớ hơn hệ thống có thể cung cấp",
+                "Một tiến trình chỉ có thể kết thúc duy nhất bằng cách tự gọi `exit()`, tiến trình cha hoặc HĐH không bao giờ kết thúc được nó"
+              ],
+              "correctIndex": 3,
+              "timeLimit": 45,
+              "explanation": "Slide 04 (tr. 10–11) & Câu 1.7: Ngoài kết thúc bình thường bằng `exit()`, tiến trình có thể BỊ kết thúc bởi: tiến trình cha kết thúc, do lỗi, yêu cầu quá bộ nhớ, quá thời gian giới hạn, hoặc do quản trị hệ thống/HĐH kết thúc.",
+              "tip": "Kết thúc tiến trình có 2 nhóm: Tự nguyện (`exit()`) hoặc Bị kết thúc (cha giết, lỗi, tràn nhớ, quá giờ, admin/HĐH)."
+            },
+            {
+              "id": "C2_09",
+              "question": "So sánh quá trình chuyển đổi ngữ cảnh (context switch) giữa 'Trường hợp đơn giản' và 'Trường hợp phức tạp' theo Slide 04 (tr. 13–14) & Câu 2.10, nhận định nào ĐÚNG?",
+              "options": [
+                "TH đơn giản (xử lý ngắt rồi quay lại chính tiến trình đó) chỉ cần lưu thông tin có thể bị hàm xử lý ngắt thay đổi như thanh ghi, trạng thái CPU; TH phức tạp (chuyển sang tiến trình khác) phải đổi trạng thái, cập nhật thống kê, chuyển liên kết PCB vào danh sách mới và nạp PCB tiến trình mới",
+                "TH đơn giản đòi hỏi thay đổi toàn bộ trạng thái tiến trình và chuyển liên kết PCB sang danh sách khác",
+                "TH phức tạp không cần lưu hay khôi phục thanh ghi CPU",
+                "Cả hai trường hợp đều không tốn thời gian thực hiện"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 45,
+              "explanation": "Slide 04 (tr. 13–14) & Câu 2.10: TH đơn giản (ngắt vào/ra rồi quay lại tiếp tục tiến trình cũ) chỉ lưu thanh ghi và trạng thái CPU; TH phức tạp (chuyển sang tiến trình khác) phải đổi trạng thái, cập nhật thống kê, chuyển liên kết PCB sang danh sách trạng thái mới, cập nhật PCB tiến trình mới và khôi phục thanh ghi -> đòi hỏi thời gian.",
+              "tip": "Quay lại tiến trình cũ (đơn giản) = chỉ cất thanh ghi/trạng thái CPU. Đổi sang tiến trình khác (phức tạp) = động vào cả trạng thái + danh sách PCB."
+            }
+          ]
+        },
+        {
+          "id": "c2-p2",
+          "name": "Phần 2.2: Luồng (Thread) & Mô hình Đa luồng (ULT, KLT, Kết hợp)",
+          "questions": [
+            {
+              "id": "C2_10",
+              "question": "Trong HĐH hiện đại hỗ trợ đa luồng (Slide 04, tr. 15–16; Câu 3.4), hai vai trò nào của tiến trình được tách riêng ra?",
+              "options": [
+                "Vai trò lưu file trên đĩa và vai trò tạo bảng băm thư mục",
+                "Vai trò đơn vị sở hữu tài nguyên (tiến trình) và vai trò đơn vị thực hiện chuỗi lệnh được cấp CPU (luồng thực hiện)",
+                "Vai trò quản lý ngắt đồng hồ và vai trò điều khiển BIOS",
+                "Vai trò dịch địa chỉ ảo và vai trò nạp bootloader"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 15–16) & Câu 3.4: Tiến trình có 2 khía cạnh: đơn vị sở hữu tài nguyên và đơn vị thực hiện tính toán xử lý. Mô hình đa luồng tách vai trò thực hiện lệnh ra thành từng chuỗi lệnh độc lập gọi là 'luồng thực hiện' (thread).",
+              "tip": "Tiến trình giữ phần 'Tài nguyên chung'; Luồng (Thread) giữ phần 'Chuỗi lệnh chạy trên CPU'."
+            },
+            {
+              "id": "C2_11",
+              "question": "Các luồng trong cùng một tiến trình CHIA SẺ tài nguyên nào và SỞ HỮU RIÊNG thành phần nào (Slide 04, tr. 17–20; Câu 3.4)?",
+              "options": [
+                "Chia sẻ con trỏ lệnh, thanh ghi, ngăn xếp; sở hữu riêng không gian địa chỉ logic",
+                "Mỗi luồng sở hữu một không gian địa chỉ riêng hoàn toàn tách biệt nhau và không đọc được biến toàn cục của tiến trình",
+                "Chia sẻ không gian địa chỉ logic (chương trình, dữ liệu), file đang mở, thiết bị/cổng vào ra; sở hữu riêng khối quản lý luồng (trạng thái, thanh ghi, con trỏ lệnh) và ngăn xếp (stack)",
+                "Các luồng dùng chung 1 ngăn xếp duy nhất và 1 con trỏ lệnh duy nhất"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 45,
+              "explanation": "Slide 04 (tr. 17–20) & Câu 3.4: Mọi luồng của 1 tiến trình chia sẻ không gian nhớ logic (mã lệnh, dữ liệu), các file đang mở và thiết bị I/O; nhưng MỖI luồng có khối quản lý luồng riêng (trạng thái riêng, con trỏ lệnh, thanh ghi) và ngăn xếp (stack) riêng.",
+              "tip": "Chung: Code + Data + File/I-O. Riêng từng luồng: PC (con trỏ lệnh) + Thanh ghi + Stack + Trạng thái."
+            },
+            {
+              "id": "C2_12",
+              "question": "Tập hợp nào liệt kê ĐÚNG 5 ưu điểm của mô hình đa luồng (đa dòng) theo Slide 04 (tr. 21) & Câu 3.4?",
+              "options": [
+                "Loại bỏ hoàn toàn hiện tượng bế tắc; Xóa bỏ bộ nhớ chính; Không cần CPU; Tự sửa lỗi mã nguồn; Không cần HĐH",
+                "Giảm hiệu năng CPU; Cô lập dữ liệu không cho chia sẻ; Chỉ chạy trên 1 CPU; Tăng chi phí chuyển đổi",
+                "Thay thế hoàn toàn cấu trúc phân trang; Bỏ bảng PCB; Cấm mọi lời gọi hệ thống",
+                "Tăng hiệu năng & tiết kiệm thời gian; Dễ chia sẻ tài nguyên & thông tin; Tăng tính đáp ứng; Tận dụng kiến trúc nhiều CPU; Thuận lợi cho việc tổ chức chương trình"
+              ],
+              "correctIndex": 3,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 21) & Câu 3.4 nêu đúng 5 ưu điểm của mô hình đa luồng: (1) Tăng hiệu năng và tiết kiệm thời gian; (2) Dễ dàng chia sẻ tài nguyên và thông tin; (3) Tăng tính đáp ứng; (4) Tận dụng được kiến trúc xử lý với nhiều CPU; (5) Thuận lợi cho việc tổ chức chương trình.",
+              "tip": "Nhớ 5 từ khóa đa luồng: Hiệu năng – Chia sẻ – Đáp ứng – Nhiều CPU – Tổ chức chương trình."
+            },
+            {
+              "id": "C2_13",
+              "question": "Đặc điểm nào sau đây ĐÚNG với Luồng mức người dùng (User-level Thread - Slide 04, tr. 23–24; Câu 1.8, 2.11)?",
+              "options": [
+                "Do trình ứng dụng tự tạo và quản lý bằng thư viện của ngôn ngữ lập trình; HĐH không biết sự tồn tại của các luồng này và vẫn coi tiến trình là đơn vị duy nhất",
+                "Do nhân HĐH tạo ra và quản lý thông qua các lời gọi hệ thống",
+                "Việc phân phối CPU của HĐH được thực hiện trực tiếp cho từng luồng riêng lẻ",
+                "Chuyển đổi luồng bắt buộc phải chuyển sang chế độ nhân nên tốn nhiều thời gian"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 23–24) & Câu 1.8: Luồng mức người dùng do trình ứng dụng tạo/quản lý qua thư viện; HĐH không biết đến chúng, coi tiến trình là đơn vị duy nhất với 1 trạng thái duy nhất và cấp CPU cho cả tiến trình.",
+              "tip": "ULT = Ứng dụng tự lo bằng thư viện -> HĐH 'mù' không thấy luồng con bên trong."
+            },
+            {
+              "id": "C2_14",
+              "question": "Phát biểu nào sau đây nêu ĐÚNG hai nhược điểm lớn nhất của Luồng mức người dùng (Slide 04, tr. 25; Câu 1.8, 2.11)?",
+              "options": [
+                "Chuyển đổi luồng chậm và không chạy được trên HĐH cũ không hỗ trợ đa luồng",
+                "Khi 1 luồng gọi lời gọi hệ thống và bị phong tỏa thì toàn bộ tiến trình bị phong tỏa (mất tính đáp ứng); và không tận dụng được kiến trúc nhiều CPU do HĐH cấp CPU cho cả tiến trình",
+                "Không thể tự điều độ theo đặc điểm riêng của ứng dụng và tốn bộ nhớ nhân",
+                "Bắt buộc phải chuyển sang chế độ nhân mỗi khi tạo luồng mới"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 45,
+              "explanation": "Slide 04 (tr. 25): 2 nhược điểm của ULT là: (1) 1 luồng bị phong tỏa khi gọi system call -> cả tiến trình bị phong tỏa -> không tận dụng được tính đáp ứng; (2) Không tận dụng được nhiều CPU vì HĐH phân phối CPU cho cả tiến trình chứ không cho từng dòng.",
+              "tip": "Nhược điểm ULT: 1 người kẹt I/O = cả đội đứng hình + Không chạy song song đa lõi."
+            },
+            {
+              "id": "C2_15",
+              "question": "Ưu điểm nổi bật của Luồng mức người dùng (ULT) so với Luồng mức nhân (KLT) là gì (Slide 04, tr. 24; Câu 2.11)?",
+              "options": [
+                "Chạy song song đồng thời nhiều luồng của cùng 1 tiến trình trên nhiều CPU vật lý",
+                "1 luồng bị phong tỏa thì các luồng khác trong tiến trình vẫn chạy bình thường",
+                "Chuyển đổi luồng nhanh vì không phải chuyển sang chế độ nhân; ứng dụng tự điều độ theo đặc điểm riêng; chạy được cả trên HĐH không hỗ trợ đa luồng",
+                "Cung cấp các lời gọi hệ thống để nhân điều khiển luồng"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 24): ULT có 3 ưu điểm: chuyển đổi luồng không qua chế độ nhân -> tiết kiệm thời gian; tự điều độ theo đặc điểm riêng; dùng được trên cả HĐH không hỗ trợ đa luồng.",
+              "tip": "Ưu điểm ULT: Nhanh (không qua Kernel mode) + Tự điều độ + Chạy trên mọi HĐH."
+            },
+            {
+              "id": "C2_16",
+              "question": "Nhận định nào sau đây ĐÚNG về Luồng mức nhân (Kernel-level Thread - Slide 04, tr. 26; Câu 1.8, 2.11)?",
+              "options": [
+                "Không được HĐH hỗ trợ nên không thể chạy trên Windows và Linux",
+                "Tốc độ chuyển đổi nhanh hơn luồng mức người dùng vì không cần chuyển sang chế độ nhân",
+                "Khi 1 luồng bị phong tỏa do I/O thì mọi luồng khác cùng tiến trình bắt buộc phải dừng theo",
+                "Do HĐH tạo và quản lý qua các lời gọi hệ thống; giúp tăng tính đáp ứng và khả năng thực hiện đồng thời trên nhiều CPU, nhưng tạo và chuyển đổi trong chế độ nhân nên tốc độ chậm hơn ULT"
+              ],
+              "correctIndex": 3,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 26): Luồng mức nhân do HĐH tạo/quản lý qua giao diện lập trình (system call); ưu điểm là tăng tính đáp ứng và chạy đồng thời trên cùng tiến trình; nhược điểm là tạo và chuyển đổi trong chế độ nhân -> tốc độ chậm. Windows và Linux hỗ trợ KLT.",
+              "tip": "KLT (Windows/Linux) = Ngược với ULT: Hơn ở Tính đáp ứng & Đa CPU, thua ở Tốc độ tạo/chuyển đổi."
+            },
+            {
+              "id": "C2_17",
+              "question": "Trong mô hình kết hợp giữa luồng mức nhân và luồng mức người dùng (Slide 04, tr. 27–28), mối quan hệ ánh xạ và số lượng luồng được tổ chức như thế nào?",
+              "options": [
+                "Luồng mức người dùng tạo trong chế độ người dùng nhờ thư viện, rồi được ánh xạ lên số lượng tương ứng hoặc ít hơn các luồng mức nhân; hệ thống nhiều CPU sẽ có nhiều luồng mức nhân hơn",
+                "Luồng mức nhân được tạo trong chế độ người dùng và ánh xạ lên ít hơn các luồng mức người dùng",
+                "Không cần có sự tồn tại của tiến trình P ở tầng dưới",
+                "Bắt buộc mỗi tiến trình chỉ được có tối đa 1 luồng mức người dùng và 1 luồng mức nhân"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 45,
+              "explanation": "Slide 04 (tr. 27–28): Trong mô hình kết hợp (nhiều–nhiều), luồng mức người dùng tạo bằng thư viện trong user mode, sau đó ánh xạ lên số lượng tương ứng hoặc ít hơn các luồng mức nhân; số lượng luồng mức nhân phụ thuộc phần cứng cụ thể (hệ thống nhiều CPU có nhiều KLT hơn).",
+              "tip": "Mô hình kết hợp: Nhiều ULT (User mode) ánh xạ xuống <= số KLT (Kernel mode) -> vừa nhẹ vừa tận dụng đa CPU."
+            }
+          ]
+        },
+        {
+          "id": "c2-p3",
+          "name": "Phần 2.3: Điều độ tiến trình — Khái niệm, Phân loại, Tiêu chí & Thuật toán",
+          "questions": [
+            {
+              "id": "C2_18",
+              "question": "Theo Slide 04 (tr. 30) & Câu 2.8, trong các hệ điều hành hiện đại có hỗ trợ luồng (thread), 'điều độ dòng' khác 'điều độ tiến trình' trước kia ở điểm nào?",
+              "options": [
+                "Hệ thống có hỗ trợ luồng chỉ cấp phát CPU cho cả tiến trình mà bỏ qua luồng",
+                "Trước kia tiến trình là đối tượng được cấp CPU; khi hỗ trợ luồng, việc điều độ cấp CPU được thực hiện cho từng luồng mức nhân thay vì cả tiến trình",
+                "Điều độ dòng chỉ áp dụng cho luồng mức người dùng mà không bao giờ dùng cho luồng mức nhân",
+                "Điều độ dòng là việc sắp xếp file trên đĩa cứng chứ không liên quan tới CPU"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 30) & Câu 2.8: Trước kia tiến trình là đơn vị thực hiện chính được cấp CPU; trong hệ thống hỗ trợ luồng, luồng mức nhân mới là đơn vị thực hiện được HĐH cấp CPU.",
+              "tip": "Trong OS hỗ trợ thread: Tiến trình giữ tài nguyên, còn Luồng mức nhân là đơn vị được điều độ cấp CPU."
+            },
+            {
+              "id": "C2_19",
+              "question": "Theo sơ đồ Slide 04 (tr. 31), ba dạng điều độ 'Dài hạn – Trung hạn – Ngắn hạn' gắn với những quyết định nào?",
+              "options": [
+                "Dài hạn: chọn từ Sẵn sàng cấp CPU; Trung hạn: tạo PID; Ngắn hạn: cấp đĩa cứng",
+                "Dài hạn: xóa tiến trình; Trung hạn: xử lý ngắt đồng hồ; Ngắn hạn: nạp BIOS",
+                "Dài hạn: quyết định tiến trình mới có được chấp nhận vào danh sách hoạt động (ảnh hưởng mức độ đa chương); Trung hạn: quyết định cấp MEM; Ngắn hạn: chọn tiến trình ở trạng thái Sẵn sàng để cấp CPU",
+                "Cả 3 dạng đều chỉ thực hiện duy nhất bước chuyển từ Chạy sang Kết thúc"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 45,
+              "explanation": "Slide 04 (tr. 31): Điều độ dài hạn kiểm soát việc nhận tiến trình mới vào hệ thống (ảnh hưởng mức độ đa chương); Điều độ trung hạn quyết định cấp bộ nhớ (MEM) để thực hiện (Mới khởi tạo -> Sẵn sàng); Điều độ ngắn hạn quyết định tiến trình nào ở trạng thái Sẵn sàng được cấp CPU (Sẵn sàng -> Chạy).",
+              "tip": "Dài hạn = nhận vào hệ thống (đa chương); Trung hạn = cấp RAM (MEM); Ngắn hạn = cấp CPU (tần suất nhanh nhất)."
+            },
+            {
+              "id": "C2_20",
+              "question": "Sự khác biệt cốt lõi giữa 'Điều độ có phân phối lại (preemptive)' và 'Điều độ không phân phối lại (non-preemptive)' là gì (Slide 04, tr. 32–33; Câu 2.8, 4.2b)?",
+              "options": [
+                "Có phân phối lại không dùng cơ chế ngắt; Không phân phối lại thu hồi CPU liên tục theo đồng hồ",
+                "Không phân phối lại luôn đảm bảo chia sẻ thời gian thực sự tốt hơn có phân phối lại",
+                "Có phân phối lại khiến tiến trình không hợp tác có thể chiếm CPU vĩnh viễn",
+                "Có phân phối lại cho phép HĐH dùng ngắt thu hồi CPU của tiến trình đang chạy; Không phân phối lại (hợp tác) để tiến trình giữ CPU tới khi tự kết thúc hoặc chờ I/O"
+              ],
+              "correctIndex": 3,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 32–33) & Câu 4.2b: Điều độ có phân phối lại dùng ngắt để thu hồi CPU từ tiến trình đang chạy -> HĐH chủ động, đảm bảo chia sẻ thời gian thực sự (nhưng cần timer và quản lý phức tạp hơn). Không phân phối lại (điều độ hợp tác) chỉ lấy lại CPU khi tiến trình kết thúc hoặc chờ I/O.",
+              "tip": "Preemptive (có phân phối lại) = HĐH có quyền 'cướp' lại CPU giữa chừng; Non-preemptive = chờ nó tự nhả."
+            },
+            {
+              "id": "C2_21",
+              "question": "Trong Slide 04 (tr. 32), khi trình bày về 'Điều độ không phân phối lại (điều độ hợp tác)', hạn chế nếu tiến trình không hợp tác dùng CPU vô hạn được minh họa bằng ví dụ HĐH nào?",
+              "options": [
+                "Windows 96, NT",
+                "Linux và MINIX",
+                "MS-DOS và Android",
+                "macOS và Solaris"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 32) & Câu 2.8 ghi chú: 'Nếu tiến trình không hợp tác, dùng CPU vô hạn => các tiến trình khác không được cấp CPU (Windows 96, NT)'.",
+              "tip": "Nhớ chi tiết slide tr. 32: ví dụ lỗi không nhường CPU ở điều độ hợp tác ghi '(Windows 96, NT)'."
+            },
+            {
+              "id": "C2_22",
+              "question": "Trong 7 tiêu chí đánh giá thuật toán điều độ (Slide 04, tr. 34–35; Câu 1.11, 4.1a), hai tiêu chí 'Thời gian chờ đợi' và 'Thời gian đáp ứng' được phân biệt như thế nào?",
+              "options": [
+                "Thời gian chờ đợi là thời gian từ lúc tạo tiến trình đến khi kết thúc; Thời gian đáp ứng là số tiến trình xong trong 1 giây",
+                "Thời gian chờ đợi là tổng thời gian tiến trình nằm ở trạng thái Sẵn sàng chờ cấp CPU; Thời gian đáp ứng là tiêu chí hướng tới người dùng đo độ nhanh phản hồi trong hệ tương tác trực tiếp",
+                "Cả hai đều chỉ đo tổng thời gian CPU nghỉ không làm gì",
+                "Thời gian đáp ứng chỉ dùng cho hệ thống xử lý theo mẻ không có màn hình"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 45,
+              "explanation": "Slide 04 (tr. 34–35) & Câu 1.11: Thời gian vòng đời = từ lúc tạo đến khi kết thúc; Thời gian chờ đợi = tổng thời gian ở trạng thái Sẵn sàng chờ CPU; Thời gian đáp ứng = tiêu chí hướng tới người dùng trong hệ tương tác trực tiếp.",
+              "tip": "Vòng đời = từ lúc sinh đến lúc xong (gồm cả chờ + chạy); Chờ đợi = chỉ thời gian ở Ready; Đáp ứng = phản hồi tới người dùng."
+            },
+            {
+              "id": "C2_23",
+              "question": "Nhận định nào sau đây ĐÚNG về thuật toán điều độ FCFS (First-Come, First-Served - Slide 04, tr. 36; Câu 1.12)?",
+              "options": [
+                "Luôn cho thời gian chờ đợi trung bình nhỏ nhất trong mọi thuật toán",
+                "Luôn thu hồi CPU sau mỗi lượng tử thời gian t cố định",
+                "Xếp tiến trình vào hàng đợi FIFO, đơn giản và công bằng, thường không phân phối lại, nhưng thời gian chờ đợi trung bình lớn",
+                "Đòi hỏi HĐH phải dự đoán trước độ dài chu kỳ CPU tiếp theo"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 36) & Câu 1.12: FCFS xếp tiến trình vào hàng đợi FIFO, đơn giản, đảm bảo công bằng, thường không phân phối lại (chạy đến khi kết thúc hoặc chờ I/O), nhược điểm là thời gian chờ trung bình lớn.",
+              "tip": "FCFS = Hàng đợi FIFO + Không phân phối lại + Công bằng nhưng Thời gian chờ TB lớn."
+            },
+            {
+              "id": "C2_24",
+              "question": "Trong thuật toán Điều độ quay vòng (Round Robin - RR, Slide 04, tr. 38–39; Câu 1.9), chuyện gì xảy ra nếu một tiến trình KẾT THÚC TRƯỚC KHI HẾT lượng tử thời gian `t`?",
+              "options": [
+                "CPU phải đứng nghỉ chờ cho đủ hết lượng tử `t` rồi mới lấy tiến trình tiếp theo",
+                "Tiến trình đó bị đẩy xuống cuối hàng đợi dù đã thực hiện xong",
+                "HĐH tăng lượng tử thời gian lên gấp đôi cho tiến trình kế tiếp",
+                "Tiến trình trả quyền điều khiển ngay cho HĐH để HĐH đặt lại đồng hồ bằng `t` và cấp CPU cho tiến trình tiếp ở đầu hàng đợi"
+              ],
+              "correctIndex": 3,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 38): 'Tiến trình kết thúc trước khi hết thời gian t: trả quyền điều khiển cho HDH'. Khi CPU được giải phóng, HĐH đặt lại đồng hồ bằng độ dài lượng tử, lấy tiến trình đầu hàng đợi và cấp CPU cho nó ngay.",
+              "tip": "Xong sớm trước khi hết `t` -> trả CPU luôn không chờ; Chưa xong mà hết `t` -> đồng hồ ngắt, về cuối hàng đợi."
+            },
+            {
+              "id": "C2_25",
+              "question": "Trong điều độ quay vòng (RR), nếu chọn độ dài lượng tử thời gian `t` QUÁ LỚN hoặc QUÁ NHỎ sẽ dẫn tới hệ quả nào?",
+              "options": [
+                "`t` quá lớn -> RR tiến gần về FCFS (kém tương tác); `t` quá nhỏ -> chuyển đổi tiến trình (ngữ cảnh) quá nhiều lần gây tốn chi phí",
+                "`t` quá lớn -> chuyển đổi ngữ cảnh liên tục; `t` quá nhỏ -> biến thành FCFS",
+                "`t` càng nhỏ càng giảm hoàn toàn số lần chuyển đổi ngữ cảnh",
+                "`t` quá lớn hay quá nhỏ đều cho biểu đồ Gantt giống hệt nhau"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 30,
+              "explanation": "Từ Slide 04 (tr. 14, 38–39): Chuyển đổi tiến trình đòi hỏi thời gian nên nếu `t` quá nhỏ thì số lần chuyển đổi ngữ cảnh quá lớn làm giảm hiệu quả CPU; ngược lại nếu `t` quá lớn (lớn hơn độ dài các tiến trình) thì tiến trình chạy một mạch hết luôn như FCFS, làm mất lợi thế thời gian đáp ứng.",
+              "tip": "`t` quá to -> hóa FCFS; `t` quá nhỏ -> tốn công Context Switch liên tục."
+            },
+            {
+              "id": "C2_26",
+              "question": "Thuật toán Điều độ ưu tiên tiến trình ngắn nhất (SPF - Slide 04, tr. 41; Câu 4.2a) có ưu điểm và khó khăn thực tế gì?",
+              "options": [
+                "Ưu điểm: không cần biết độ dài chu kỳ CPU; Khó khăn: thời gian chờ TB luôn lớn hơn FCFS",
+                "Ưu điểm: thời gian chờ TB nhỏ hơn nhiều so với FCFS (không phân phối lại); Khó khăn: phải biết trước độ dài chu kỳ CPU tiếp theo (hệ mẻ dùng thời gian đăng ký tối đa, hoặc dự đoán từ TB các chu kỳ trước)",
+                "Ưu điểm: tự động phân phối lại giữa chừng; Khó khăn: chỉ chạy khi có 1 tiến trình",
+                "Ưu điểm: không dùng hàng đợi; Khó khăn: bắt buộc có bộ định thời gian ngắt mỗi 1ms"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 45,
+              "explanation": "Slide 04 (tr. 41) & Câu 4.2a: SPF là thuật toán không phân phối lại cho thời gian chờ TB nhỏ hơn nhiều so với FCFS (nếu bằng nhau chọn tiến trình đứng trước). Khó thực hiện vì cần biết độ dài chu kỳ CPU tiếp (dựa vào thời gian đăng ký tối đa ở hệ mẻ hoặc dự đoán dựa trên trung bình các chu kỳ trước).",
+              "tip": "SPF = Ngắn nhất chạy trước + KHÔNG phân phối lại -> Chờ TB nhỏ, khó ở chỗ 'đoán trước tương lai độ dài CPU'."
+            },
+            {
+              "id": "C2_27",
+              "question": "So sánh Điều độ ưu tiên thời gian còn lại ngắn nhất (SRTF - Slide 04, tr. 43) và Điều độ có mức ưu tiên (Slide 04, tr. 45), phát biểu nào SAI?",
+              "options": [
+                "SRTF chính là SPF có thêm cơ chế phân phối lại khi xuất hiện tiến trình mới có thời gian còn lại ngắn hơn",
+                "SRTF có số lần chuyển đổi tiến trình ít hơn so với RR",
+                "Trong Điều độ có mức ưu tiên, tiến trình có mức ưu tiên bằng nhau luôn được điều độ theo RR chứ không bao giờ theo FCFS",
+                "Trong Điều độ có mức ưu tiên, các tiến trình có cùng mức ưu tiên sẽ được điều độ theo FCFS"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 45,
+              "explanation": "Slide 04 (tr. 43, 45) & Câu 4.1b, 4.2a: SRTF là SPF có phân phối lại và ít chuyển đổi tiến trình hơn RR. Ở Điều độ có mức ưu tiên, các tiến trình có mức ưu tiên bằng nhau được điều độ theo FCFS — do đó nhận định bắt buộc dùng RR là SAI.",
+              "tip": "Cùng độ ưu tiên (hoặc trong SPF cùng độ dài CPU) -> phân thắng bại theo FCFS (đến/đứng trước chạy trước)."
+            }
+          ]
+        },
+        {
+          "id": "c2-p4",
+          "name": "Phần 2.4: Bài tập Tính toán Điều độ CPU (FCFS, RR, SPF, SRTF, Priority)",
+          "questions": [
+            {
+              "id": "C2_28",
+              "question": "Theo ví dụ trong Slide 04 (tr. 37, 40, 42): Cho 3 tiến trình cùng xuất hiện tại thời điểm 0 theo thứ tự P1 (độ dài 10), P2 (độ dài 4), P3 (độ dài 2). Thời gian chờ đợi trung bình khi dùng FCFS, RR (t = 2) và SPF lần lượt là bao nhiêu?",
+              "options": [
+                "FCFS = 2,67; RR = 5,33; SPF = 8",
+                "FCFS = 8; RR = 6,00; SPF = 4,00",
+                "FCFS = 5,33; RR = 8,00; SPF = 2,67",
+                "FCFS = 8; RR = 5,33; SPF = 2,67"
+              ],
+              "correctIndex": 3,
+              "timeLimit": 45,
+              "explanation": "Slide 04 tr. 37 (FCFS): chờ = 0, 10, 14 -> TB = (0+10+14)/3 = 8. Slide tr. 40 (RR, t=2): chờ = 6, 6, 4 -> TB = (6+6+4)/3 = 5,33. Slide tr. 42 (SPF chạy P3->P2->P1): chờ = 6, 2, 0 -> TB = (6+2+0)/3 = 2,67.",
+              "tip": "Thuộc bộ số kinh điển Slide 4: (10, 4, 2) -> FCFS = 8 | RR(t=2) = 5,33 | SPF = 2,67."
+            },
+            {
+              "id": "C2_29",
+              "question": "[Câu 4.1c - Ngân hàng PTIT] Cho 4 tiến trình cùng xuất hiện ở thời điểm 0 theo thứ tự P1, P2, P3, P4 với (Độ dài, Số ưu tiên - nhỏ là cao): P1(8, 3), P2(2, 1), P3(1, 2), P4(4, 1). Với thuật toán Điều độ quay vòng RR có lượng tử `t = 1`, thời gian chờ đợi trung bình là bao nhiêu?",
+              "options": [
+                "5,00",
+                "3,75",
+                "4,25",
+                "6,25"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 60,
+              "explanation": "Lượng tử t = 1 (tổng độ dài = 15): Lượt 1 (0–4): P1, P2, P3(xong tại 3), P4; Lượt 2 (4–7): P1, P2(xong tại 6), P4; Lượt 3 (7–9): P1, P4; Lượt 4 (9–11): P1, P4(xong tại 11); còn P1 chạy 11–15 (xong tại 15). Thời gian chờ: P1=15-0-8=7; P2=6-0-2=4; P3=3-0-1=2; P4=11-0-4=7. Trung bình = (7+4+2+7)/4 = 20/4 = 5,00.",
+              "tip": "Công thức vàng mọi bài RR/SRTF: W = (Thời điểm kết thúc) - (Thời điểm đến) - (Độ dài CPU)."
+            },
+            {
+              "id": "C2_30",
+              "question": "[Câu 4.1c - Ngân hàng PTIT] Vẫn dữ liệu P1(8, ưu tiên 3), P2(2, ưu tiên 1), P3(1, ưu tiên 2), P4(4, ưu tiên 1) cùng đến lúc 0 (số ưu tiên nhỏ là cao). Nếu dùng Điều độ theo mức ưu tiên KHÔNG có phân phối lại, thứ tự chạy và thời gian chờ trung bình là bao nhiêu?",
+              "options": [
+                "P4 -> P2 -> P3 -> P1; thời gian chờ TB = 4,50",
+                "P2 -> P4 -> P3 -> P1; thời gian chờ TB = 3,75",
+                "P2 -> P3 -> P4 -> P1; thời gian chờ TB = 3,25",
+                "P1 -> P2 -> P4 -> P3; thời gian chờ TB = 5,00"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 45,
+              "explanation": "Số ưu tiên nhỏ ứng độ ưu tiên cao. P2 và P4 cùng ưu tiên cao nhất (=1), cùng đến lúc 0 theo thứ tự P2 trước P4 nên theo FCFS P2 chạy trước: P2(0–2), P4(2–6), rồi ưu tiên 2 là P3(6–7), cuối cùng ưu tiên 3 là P1(7–15). Thời gian chờ: P2=0, P4=2, P3=6, P1=7 -> TB = (0+2+6+7)/4 = 15/4 = 3,75.",
+              "tip": "Cùng mức ưu tiên (=1) -> lấy theo thứ tự xuất hiện trước (P2 trước P4)."
+            },
+            {
+              "id": "C2_31",
+              "question": "[Câu 4.2c - Ngân hàng PTIT] Cho các tiến trình: P1(đến 0, dài 8), P2(đến 2, dài 4), P3(đến 3, dài 2), P4(đến 4, dài 5). Sử dụng thuật toán SPF (ưu tiên tiến trình ngắn nhất không phân phối lại), thứ tự chạy và thời gian chờ TB bằng bao nhiêu?",
+              "options": [
+                "P1 -> P2 -> P3 -> P4; W_tb = 6,25",
+                "P1 -> P3 -> P4 -> P2; W_tb = 6,00",
+                "P1 -> P3 -> P2 -> P4; W_tb = 5,75",
+                "P3 -> P2 -> P4 -> P1; W_tb = 4,25"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 60,
+              "explanation": "Tại t=0 chỉ có P1 -> SPF không phân phối lại nên P1 chạy liền 0–8 (W1 = 0). Tại t=8 cả P2(4), P3(2), P4(5) đều đã có mặt -> chọn ngắn nhất là P3: 8–10 (W3 = 8-3 = 5), rồi P2: 10–14 (W2 = 10-2 = 8), rồi P4: 14–19 (W4 = 14-4 = 10). W_tb = (0+5+8+10)/4 = 23/4 = 5,75.",
+              "tip": "Chú ý thời điểm xuất hiện! Lúc t=0 chỉ có P1 nên P1 chạy hết 0->8 bất chấp P2, P3 ngắn hơn đến sau."
+            },
+            {
+              "id": "C2_32",
+              "question": "[Câu 4.2c - Ngân hàng PTIT] Với cùng bảng P1(0, 8), P2(2, 4), P3(3, 2), P4(4, 5), nếu chuyển sang thuật toán SRTF (ưu tiên thời gian còn lại ngắn nhất có phân phối lại), kết quả thời gian chờ của từng tiến trình và trung bình là bao nhiêu?",
+              "options": [
+                "P1=0, P2=8, P3=5, P4=10; W_tb = 5,75",
+                "P1=10, P2=2, P3=1, P4=4; W_tb = 4,25",
+                "P1=11, P2=0, P3=2, P4=5; W_tb = 4,50",
+                "P1=11, P2=2, P3=0, P4=4; W_tb = 4,25"
+              ],
+              "correctIndex": 3,
+              "timeLimit": 60,
+              "explanation": "Trace từng mốc đến mới: 0–2 P1 chạy (còn 6). Tại t=2: P2(4) < P1(6) -> ngắt P1, P2 chạy 2–3 (còn 3). Tại t=3: P3(2) < P2(3) -> ngắt P2, P3 chạy 3–5 (xong tại 5, W3=5-3-2=0). Tại t=5 (P4=5 đã đến lúc 4): còn P2(3), P4(5), P1(6) -> P2 chạy 5–8 (xong tại 8, W2=8-2-4=2) -> P4 chạy 8–13 (xong tại 13, W4=13-4-5=4) -> P1 chạy 13–19 (xong tại 19, W1=19-0-8=11). W_tb = (11+2+0+4)/4 = 17/4 = 4,25.",
+              "tip": "SRTF: chỉ kiểm tra so sánh 'thời gian còn lại' khi có tiến trình MỚI đến hoặc khi tiến trình hiện tại vừa XONG."
+            },
+            {
+              "id": "C2_33",
+              "question": "[Bài 1a - Slide 04 tr. 99] Cho bảng tiến trình (số ưu tiên nhỏ ứng với độ ưu tiên cao): P1(đến 0, dài 10, ưu tiên 1), P2(đến 2, dài 8, ưu tiên 3), P3(đến 4, dài 5, ưu tiên 2), P4(đến 5, dài 3, ưu tiên 2). Theo Điều độ mức ưu tiên KHÔNG phân phối lại, thứ tự chạy và W_tb là bao nhiêu?",
+              "options": [
+                "P1 -> P3 -> P4 -> P2; W_tb = 8,00",
+                "P1 -> P4 -> P3 -> P2; W_tb = 7,50",
+                "P1 -> P2 -> P3 -> P4; W_tb = 9,25",
+                "P1 -> P3 -> P2 -> P4; W_tb = 8,75"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 60,
+              "explanation": "t=0 chỉ có P1 chạy 0–10 (W1=0). Tại t=10 cả P2(prio 3), P3(đến 4, prio 2), P4(đến 5, prio 2) đều sẵn sàng. P3 và P4 cùng prio=2 (cao hơn 3), nhưng P3 đến lúc 4 < P4 đến lúc 5 -> P3 chạy 10–15 (W3 = 10-4 = 6), rồi P4: 15–18 (W4 = 15-5 = 10), cuối cùng P2: 18–26 (W2 = 18-2 = 16). W_tb = (0+6+10+16)/4 = 32/4 = 8,00.",
+              "tip": "P3 và P4 cùng mức ưu tiên 2 -> áp dụng FCFS: P3 đến tại 4 sớm hơn P4 tại 5 nên P3 chạy trước P4."
+            },
+            {
+              "id": "C2_34",
+              "question": "[Bài 1b - Slide 04 tr. 99] Với cùng bảng P1(0, 10), P2(2, 8), P3(4, 5), P4(5, 3), nếu áp dụng thuật toán SPF (ưu tiên tiến trình ngắn nhất không phân phối lại), kết quả W_tb bằng bao nhiêu?",
+              "options": [
+                "8,00",
+                "7,50",
+                "6,75",
+                "7,00"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 60,
+              "explanation": "t=0 chỉ có P1 -> P1 chạy 0–10 (W1=0). Tại t=10 chọn ngắn nhất trong {P2=8, P3=5, P4=3}: chạy P4 (10–13, W4 = 10-5 = 5) -> chạy P3 (13–18, W3 = 13-4 = 9) -> chạy P2 (18–26, W2 = 18-2 = 16). W_tb = (0+5+9+16)/4 = 30/4 = 7,50.",
+              "tip": "Ở SPF, đến t=10 P4 có độ dài 3 < P3 độ dài 5 nên P4 được chọn trước P3."
+            },
+            {
+              "id": "C2_35",
+              "question": "[Bài 1c - Slide 04 tr. 99] Với cùng bảng P1(0, 10), P2(2, 8), P3(4, 5), P4(5, 3), khi áp dụng SRTF (ưu tiên thời gian còn lại ngắn nhất), thời điểm P1, P3, P4 hoàn thành và giá trị W_tb là bao nhiêu?",
+              "options": [
+                "P4 xong lúc 8, P3 xong lúc 13, P1 xong lúc 18; W_tb = 7,00",
+                "P1 xong lúc 10, P4 xong lúc 13, P3 xong lúc 18; W_tb = 7,50",
+                "P4 xong lúc 8, P3 xong lúc 12, P1 xong lúc 18; W_tb = 6,75",
+                "P4 xong lúc 8, P3 xong lúc 12, P1 xong lúc 20; W_tb = 7,25"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 60,
+              "explanation": "0–2: P1 chạy (còn 8); t=2: P2(8)=P1(8) nên P1 tiếp tục. 2–4: P1 chạy (còn 6). t=4: P3(5) < P1(6) -> ngắt P1, P3 chạy 4–5 (còn 4). t=5: P4(3) < P3(4) -> ngắt P3, P4 chạy 5–8 (xong lúc 8, W4=8-5-3=0). t=8: còn P3(4) < P1(6) < P2(8) -> P3 chạy 8–12 (xong lúc 12, W3=12-4-5=3) -> P1 chạy 12–18 (xong lúc 18, W1=18-0-10=8) -> P2 chạy 18–26 (xong lúc 26, W2=26-2-8=16). W_tb = (8+16+3+0)/4 = 27/4 = 6,75.",
+              "tip": "Tại t=2: P1 còn 8, P2 mới đến cũng là 8 (bằng nhau -> giữ nguyên P1 đang chạy, không đảo vô ích)."
+            }
+          ]
+        },
+        {
+          "id": "c2-p5",
+          "name": "Phần 2.5: Đồng bộ hóa tiến trình, Peterson & Giải pháp phần cứng (Test_and_Set)",
+          "questions": [
+            {
+              "id": "C2_36",
+              "question": "Khi phân tích 3 dạng tiến trình đồng thời (Slide 04, tr. 48–51; Câu 3.5), trường hợp nào KHÔNG có yêu cầu 'loại trừ tương hỗ' nhưng vẫn có thể xuất hiện 'bế tắc' và 'đói'?",
+              "options": [
+                "Tiến trình độc lập cạnh tranh tài nguyên với nhau",
+                "Tiến trình hợp tác với nhau qua vùng nhớ dùng chung (biến toàn thể)",
+                "Cả 3 dạng trên đều bắt buộc có loại trừ tương hỗ",
+                "Tiến trình có liên lạc trực tiếp nhờ gửi thông điệp (message passing)"
+              ],
+              "correctIndex": 3,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 51) & Câu 3.5: Với tiến trình liên lạc nhờ gửi thông điệp (message passing), không có yêu cầu loại trừ tương hỗ (vì không tranh tài nguyên/vùng nhớ chung), nhưng vẫn có thể xuất hiện bế tắc và đói.",
+              "tip": "Cạnh tranh tài nguyên & Hợp tác vùng nhớ chung -> CẦN loại trừ tương hỗ. Gửi thông điệp -> KHÔNG cần loại trừ tương hỗ."
+            },
+            {
+              "id": "C2_37",
+              "question": "Theo Slide 04 (tr. 50) & Câu 3.5, 'Điều kiện chạy đua' (Race condition) là gì và cách giải quyết chuẩn là gì?",
+              "options": [
+                "Là tình huống một số luồng/tiến trình đọc, ghi dữ liệu sử dụng chung và kết quả phụ thuộc vào thứ tự thực hiện các thao tác đọc, ghi; giải quyết bằng cách đặt thao tác truy cập và cập nhật dữ liệu chung vào đoạn nguy hiểm",
+                "Là khi CPU chạy nhanh hơn RAM; giải quyết bằng cách tắt bộ đệm cache",
+                "Là khi hai tiến trình gửi thông điệp quá nhanh; giải quyết bằng cách đổi tên tiến trình",
+                "Là hiện tượng hệ điều hành điều độ ưu tiên tiến trình ngắn nhất"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 50) & Câu 3.5: Điều kiện chạy đua (race condition) xảy ra khi nhiều luồng/tiến trình đọc, ghi dữ liệu dùng chung làm kết quả phụ thuộc thứ tự đọc/ghi -> đặt thao tác truy cập và cập nhật dữ liệu chung vào đoạn nguy hiểm để đảm bảo tính nhất quán dữ liệu.",
+              "tip": "Race condition = kết quả sai/lệch phụ thuộc thứ tự đọc-ghi biến chung -> nhốt vào Critical Section."
+            },
+            {
+              "id": "C2_38",
+              "question": "Ba yêu cầu bắt buộc đối với một giải pháp đúng cho đoạn nguy hiểm là gì (Slide 04, tr. 52)?",
+              "options": [
+                "Phân phối lại, Chia sẻ thời gian, Không dùng ngắt",
+                "Loại trừ tương hỗ, Tiến triển, Chờ đợi có giới hạn",
+                "Tối ưu bộ nhớ, Tối ưu ổ đĩa, Tăng tốc I/O",
+                "Không dùng biến toàn cục, Chạy ở User mode, Có giao diện GUI"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 52) & Câu 3.6 liệt kê đúng 3 yêu cầu: (1) Loại trừ tương hỗ; (2) Tiến triển; (3) Chờ đợi có giới hạn (cùng 3 giả thiết: không phụ thuộc tốc độ, không nằm quá lâu trong đoạn nguy hiểm, đọc/ghi bộ nhớ là nguyên tử).",
+              "tip": "Bộ ba yêu cầu đoạn nguy hiểm: Loại trừ tương hỗ + Tiến triển + Chờ đợi có giới hạn."
+            },
+            {
+              "id": "C2_39",
+              "question": "Cho đoạn code giải thuật Peterson cho tiến trình P0 (Slide 04, tr. 55):\n```c\nflag[0] = true;\nturn = 1;\nwhile (flag[1] && turn == 1);\n<Đoạn nguy hiểm>\nflag[0] = false;\n```\nNhận định nào sau đây ĐÚNG về đoạn code trên?",
+              "options": [
+                "Nếu đổi chỗ 2 lệnh đầu thành `turn = 1; flag[0] = true;` thì thuật toán vẫn luôn đúng tuyệt đối trong mọi kịch bản chuyển ngữ cảnh",
+                "Khi P1 chưa muốn vào (`flag[1] == false`), P0 vẫn bị kẹt mãi trong vòng `while` vì `turn == 1`",
+                "Thuật toán thỏa mãn cả 3 yêu cầu (loại trừ tương hỗ, tiến triển, chờ đợi có giới hạn) nhưng nhược điểm là đòi hỏi 'chờ đợi tích cực' làm lãng phí CPU",
+                "Giải thuật Peterson thuộc nhóm giải pháp phần cứng và chỉ chạy trên máy đa CPU"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 45,
+              "explanation": "Slide 04 (tr. 54–57) & Câu 3.6: Peterson là giải pháp phần mềm cho 2 tiến trình, thỏa mãn cả 3 yêu cầu (loại trừ tương hỗ, tiến triển, chờ đợi có giới hạn), nhược điểm là chờ đợi tích cực (tiến trình phải chạy vòng `while` dùng CPU liên tục để kiểm tra -> lãng phí CPU). Nếu P1 chưa sẵn sàng (`flag[1]==false`), điều kiện `flag[1] && turn==1` sai nên P0 vào ngay.",
+              "tip": "Peterson: Phần mềm + 2 tiến trình + Đủ 3 yêu cầu + Bị trừ điểm ở 'Chờ đợi tích cực (busy waiting)'."
+            },
+            {
+              "id": "C2_40",
+              "question": "Trong giải thuật Peterson (Slide 04, tr. 55–56), nếu P0 đặt `flag[0]=true; turn=1;` và ngay lúc đó P1 đặt `flag[1]=true; turn=0;`, tiến trình nào sẽ vào được đoạn nguy hiểm trước?",
+              "options": [
+                "Cả P0 và P1 cùng vào đoạn nguy hiểm một lúc",
+                "Cả hai cùng bị kẹt mãi ở vòng `while` gây bế tắc",
+                "P1 vào đoạn nguy hiểm trước vì P1 gán `turn` sau cùng",
+                "P0 vào đoạn nguy hiểm trước vì giá trị `turn` hiện tại bằng `0` nên điều kiện `while (flag[1] && turn == 1)` của P0 sai"
+              ],
+              "correctIndex": 3,
+              "timeLimit": 45,
+              "explanation": "Vì P1 gán `turn = 0` sau cùng, giá trị cuối cùng của `turn` là `0`. P0 kiểm tra `while (flag[1] && turn == 1)` thấy `turn == 1` sai nên P0 thoát vòng lặp và vào đoạn nguy hiểm; còn P1 thấy `flag[0] == true && turn == 0` đúng nên P1 đứng chờ.",
+              "tip": "Trong Peterson, hai bên lịch sự nhường nhau -> ai nhường SAU CÙNG (ghi `turn` sau) thì nhường thật và phải đợi!"
+            },
+            {
+              "id": "C2_41",
+              "question": "Về giải pháp phần cứng 'Cấm các ngắt' (Slide 04, tr. 58; Câu 4.3a), nhược điểm lớn nhất khiến nó không áp dụng được trên máy tính hiện đại đa nhân là gì?",
+              "options": [
+                "Chỉ khóa ngắt trên 1 CPU hiện tại, không áp dụng được với máy tính nhiều CPU (tiến trình trên CPU khác vẫn vào đoạn nguy hiểm bình thường) và làm giảm tính mềm dẻo của HĐH",
+                "Không đảm bảo loại trừ tương hỗ trên máy có 1 CPU",
+                "Làm trình biên dịch C bị lỗi cú pháp",
+                "Bắt buộc sử dụng thêm 2 biến `flag` và `turn`"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 58) & Câu 4.3a: Cấm ngắt đơn giản nhưng làm giảm tính mềm dẻo của HĐH (ảnh hưởng khả năng đáp ứng các sự kiện cần ngắt) và KHÔNG áp dụng được với máy tính nhiều CPU.",
+              "tip": "Cấm ngắt: dùng được cho 1 CPU, KHÔNG dùng được cho nhiều CPU."
+            },
+            {
+              "id": "C2_42",
+              "question": "Cho định nghĩa hàm lệnh máy đặc biệt `Test_and_Set` (Slide 04, tr. 60):\n```c\nbool Test_and_Set(bool &val) {\n    bool temp = val;\n    val = true;\n    return temp;\n}\n```\nKhi đang có `lock = false`, tiến trình P1 gọi `Test_and_Set(lock)` và ngay sau đó P2 cũng gọi `Test_and_Set(lock)`. Kết quả trả về và giá trị `lock` sau hai lần gọi là gì?",
+              "options": [
+                "P1 nhận `true`, P2 nhận `false`, `lock = false`",
+                "P1 nhận `false` (được vào đoạn nguy hiểm) và đặt `lock = true`; P2 nhận `true` (phải chờ) và `lock` vẫn là `true`",
+                "Cả P1 và P2 cùng nhận `false` và cùng vào đoạn nguy hiểm",
+                "Cả P1 và P2 cùng nhận `true` và cả hai đều phải chờ"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 45,
+              "explanation": "Slide 04 (tr. 60–61) & Câu 4.3b: Vì `Test_and_Set` là thao tác nguyên tử (atomic) không bị xen ngang: P1 thấy `val` cũ là `false` nên nhận về `false` (thoát `while(Test_and_Set(lock));` để vào) và lập tức gán `lock = true`. Sau đó P2 gọi thì thấy `lock` đã là `true` nên nhận `true` và phải chờ.",
+              "tip": "`Test_and_Set` trả về giá trị CŨ rồi luôn gán giá trị MỚI = `true` (đóng khóa) trong 1 lệnh nguyên tử."
+            },
+            {
+              "id": "C2_43",
+              "question": "Cho đoạn code dùng `Test_and_Set` cho `n` tiến trình (Slide 04, tr. 61):\n```c\nwhile (Test_and_Set(lock));\n<Đoạn nguy hiểm>\nlock = false;\n```\nƯu điểm và nhược điểm của giải pháp này theo Slide 04 (tr. 62) & Câu 2.12 là gì?",
+              "options": [
+                "Ưu: loại bỏ hoàn toàn chờ đợi tích cực; Nhược: chỉ dùng cho tối đa 2 tiến trình và 1 CPU",
+                "Ưu: không bao giờ gây đói; Nhược: không dùng được khi có bộ nhớ chung",
+                "Ưu: đơn giản, đồng bộ nhiều tiến trình, dùng được cho đa xử lý nhiều CPU (có bộ nhớ chung); Nhược: chờ đợi tích cực và có thể gây đói (starvation)",
+                "Ưu: chạy ở chế độ nhân không cần biến `lock`; Nhược: phức tạp hơn Peterson"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 62) & Câu 2.12: `Test_and_Set` có ưu điểm đơn giản trực quan, đồng bộ nhiều tiến trình, dùng được cho đa xử lý nhiều CPU có bộ nhớ chung; nhược điểm là vẫn chờ đợi tích cực (busy waiting) và có thể gây đói tài nguyên (starvation).",
+              "tip": "`Test_and_Set` hơn `Cấm ngắt` ở chỗ dùng được cho Nhiều CPU; nhưng vẫn dính 2 bệnh: Chờ tích cực + Có thể gây đói."
+            },
+            {
+              "id": "C2_44",
+              "question": "[Bài tập code Câu 4.3b,c / Slide tr. 101] Cho code đồng bộ bài toán 5 triết gia ăn cơm bằng `Test_and_Set`:\n```c\nwhile (Test_and_Set(lock[i]));          // lấy đũa trái\nwhile (Test_and_Set(lock[(i+1)%5]));    // lấy đũa phải\n<Ăn cơm>\nlock[i] = false;\nlock[(i+1)%5] = false;\n```\nNhận xét nào sau đây ĐÚNG về khả năng xảy ra Bế tắc (Deadlock) và Đói (Starvation)?",
+              "options": [
+                "Không thể xảy ra cả bế tắc lẫn đói vì `Test_and_Set` là lệnh nguyên tử",
+                "Chỉ có thể bị đói chứ tuyệt đối không bao giờ bị bế tắc",
+                "Nếu đổi `lock[(i+1)%5]` thành `lock[i+1]` cho `i=4` thì vẫn hợp lệ với mảng `lock[5]`",
+                "Có thể xảy ra Bế tắc (nếu cả 5 triết gia cùng lúc giữ `lock[i]` bên trái rồi chờ `lock[(i+1)%5]` bên phải) và có thể xảy ra Đói (một triết gia liên tục bị hàng xóm tranh mất đũa phải)"
+              ],
+              "correctIndex": 3,
+              "timeLimit": 45,
+              "explanation": "Câu 4.3b,c (Ngân hàng PTIT) & Slide tr. 101: Dù đảm bảo mỗi chiếc đũa chỉ 1 người cầm (loại trừ tương hỗ), nhưng nếu cả 5 triết gia cùng cầm đũa trái trước rồi chờ đũa phải thì tất cả đứng chờ vòng tròn -> Bế tắc (Deadlock); đồng thời vòng `while` không có hàng đợi thứ tự nên một người có thể bị tranh mất đũa mãi -> Đói (Starvation).",
+              "tip": "Nhớ đáp án Câu 4.3c / Bài 2 Slide tr. 101: Giải pháp `Test_and_Set` cho 5 triết gia CÓ THỂ GÂY CẢ BẾ TẮC LẪN ĐÓI!"
+            },
+            {
+              "id": "C2_45",
+              "question": "Giả sử trong đoạn code `Test_and_Set` ở câu trên, một lập trình viên quên viết dòng `lock[i] = false;` sau `<Đoạn nguy hiểm>`. Hậu quả trực tiếp là gì?",
+              "options": [
+                "Tiến trình sau khi dùng xong không trả khóa (`lock` mãi bằng `true`), mọi tiến trình kế tiếp (và cả chính nó ở vòng sau) đều mắc kẹt vô hạn tại `while (Test_and_Set(lock))`",
+                "Các tiến trình khác vẫn vào đoạn nguy hiểm bình thường sau 1 giây",
+                "Biến `lock` tự động reset về `false` nhờ hàm `Test_and_Set`",
+                "HĐH tự chuyển giải pháp thành Monitor"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 30,
+              "explanation": "`Test_and_Set(lock)` luôn gán `lock = true` và trả về `true` chừng nào `lock` chưa được đặt lại `false`. Quên `lock = false;` làm khóa đóng vĩnh viễn và hệ thống treo vòng lặp vô hạn.",
+              "tip": "Vào cửa đóng khóa (`Test_and_Set` đặt `true`), ra cửa phải tự mở khóa (`lock = false`)."
+            }
+          ]
+        },
+        {
+          "id": "c2-p6",
+          "name": "Phần 2.6: Cờ hiệu (Semaphore), Monitor & Bài tập Code đồng bộ",
+          "questions": [
+            {
+              "id": "C2_46",
+              "question": "Cho cài đặt chuẩn của Cờ hiệu (Semaphore) trong Slide 04 (tr. 65):\n```c\nvoid Wait(semaphore& S) {\n    S.value--;\n    if (S.value < 0) { /* thêm vào S.queue */ block(); }\n}\nvoid Signal(semaphore& S) {\n    S.value++;\n    if (S.value <= 0) { /* lấy P từ S.queue */ wakeup(P); }\n}\n```\nNhờ cơ chế nào mà Semaphore khắc phục được nhược điểm 'chờ đợi tích cực' của Peterson và `Test_and_Set`?",
+              "options": [
+                "Chạy vòng lặp `while (S.value < 0);` trong User mode",
+                "Khi giá trị `S.value < 0`, tiến trình bị phong tỏa bởi `block()` đưa vào hàng đợi `S.queue` (nhường CPU), và khi có tiến trình gọi `Signal(S)` thì `wakeup(P)` đánh thức chuyển về trạng thái Sẵn sàng",
+                "Cấm mọi ngắt phần cứng trong suốt thời gian chờ đợi",
+                "Tự động nhân đôi giá trị `S.value` mỗi mili-giây"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 64–65) & Câu 4.4a: Để tránh chờ đợi tích cực, Semaphore dùng `block()` đưa tiến trình vào hàng đợi `S.queue` khi `S.value < 0`, và `wakeup(P)` trong `Signal()` để giải phóng 1 tiến trình bị khóa sang trạng thái Sẵn sàng.",
+              "tip": "Semaphore hết bệnh 'chờ tích cực' nhờ cặp `block()` (ngủ chờ) + `wakeup()` (đánh thức)."
+            },
+            {
+              "id": "C2_47",
+              "question": "Giả sử cờ hiệu `S` ban đầu được khởi tạo bằng `1` (`S.value = 1`). Sau khi lần lượt có **4 tiến trình** cùng gọi `Wait(S)` và chưa tiến trình nào gọi `Signal(S)`, giá trị `S.value` bằng bao nhiêu và có mấy tiến trình đang bị phong tỏa trong `S.queue` (Slide 04, tr. 66)?",
+              "options": [
+                "`S.value = -4` và có `4` tiến trình đang bị phong tỏa",
+                "`S.value = 0` và có `3` tiến trình đang bị phong tỏa",
+                "`S.value = -3` và có `3` tiến trình đang bị phong tỏa",
+                "`S.value = -3` và có `1` tiến trình đang bị phong tỏa"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 45,
+              "explanation": "Slide 04 (tr. 65–66): Tiến trình 1 gọi Wait(S): S giảm từ 1 xuống 0 (>=0, được vào). Tiến trình 2, 3, 4 gọi Wait(S): S lần lượt giảm thành -1, -2, -3 (<0 nên cả 3 đều bị block vào `S.queue`). Giá trị tuyệt đối của cờ hiệu âm (`|-3| = 3`) chính bằng số tiến trình bị phong tỏa.",
+              "tip": "Nếu `S < 0` thì `|S|` chính là số tiến trình đang bị block nằm trong hàng đợi!"
+            },
+            {
+              "id": "C2_48",
+              "question": "Trong giải pháp loại trừ tương hỗ bằng Semaphore (Slide 04, tr. 67):\n```c\nsemaphore S = 1;\nvoid P(int i) {\n    for (;;) {\n        Wait(S);\n        <Đoạn nguy hiểm>\n        Signal(S);\n    }\n}\n```\nĐiều gì xảy ra nếu khởi tạo nhầm `semaphore S = 0;` ngay từ đầu?",
+              "options": [
+                "Cho phép tối đa 2 tiến trình vào đoạn nguy hiểm cùng lúc",
+                "Chương trình vẫn chạy bình thường giống như `S = 1`",
+                "Tiến trình thứ nhất chạy bình thường, chỉ tiến trình thứ hai bị chặn",
+                "Tiến trình đầu tiên gọi `Wait(S)` làm `S.value = -1 < 0` nên bị phong tỏa ngay, dẫn đến không tiến trình nào vào được đoạn nguy hiểm để gọi `Signal(S)` (treo toàn bộ)"
+              ],
+              "correctIndex": 3,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 63, 67): `S` được khởi tạo bằng khả năng phục vụ đồng thời của tài nguyên (muốn 1 tiến trình vào thì phải khởi tạo `S = 1`). Nếu `S = 0`, tiến trình đầu tiên gọi `Wait(S)` giảm `S` xuống `-1 < 0` và bị `block()` ngay lập tức.",
+              "tip": "Loại trừ tương hỗ (1 tiến trình vào đoạn nguy hiểm) -> luôn khởi tạo `semaphore S = 1`."
+            },
+            {
+              "id": "C2_49",
+              "question": "[Bài tập code Slide 04 tr. 69 & 98; Câu 2.9] Xét bài toán 5 triết gia ăn cơm với code dùng `chopstick[5] = {1,1,1,1,1}`:\n```c\nWait(chopstick[i]);          // lấy đũa trái\nWait(chopstick[(i+1)%5]);    // lấy đũa phải\n<Ăn cơm>\nSignal(chopstick[(i+1)%5]);\nSignal(chopstick[i]);\n```\nVì sao đoạn code trên vẫn có thể gây bế tắc và khi thêm `semaphore table = 4;` với `Wait(table);` đặt TRƯỚC `Wait(chopstick[i]);` thì giải quyết được như thế nào?",
+              "options": [
+                "Vì 5 người có thể cùng nhặt đũa trái trước rồi chờ đũa phải; `table = 4` giới hạn tối đa 4 người ngồi vào bàn cùng lúc nên với 5 chiếc đũa chắc chắn có ít nhất 1 người lấy đủ 2 đũa để ăn xong và trả đũa",
+                "Vì `chopstick` chỉ có 4 chiếc; `table = 4` ép tất cả 5 người cùng ngồi vào bàn một lúc",
+                "Vì `Signal` giảm giá trị cờ hiệu; `table = 4` dùng để đổi thứ tự đũa phải trước trái",
+                "Đoạn code gốc với 5 `chopstick` vốn không bao giờ bị bế tắc"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 45,
+              "explanation": "Slide 04 (tr. 69, 97–98) & Câu 2.9: Nếu 5 triết gia cùng gọi `Wait(chopstick[i])` trước, tất cả đều giữ đũa trái và kẹt ở `Wait(chopstick[(i+1)%5])`. Khi thêm `semaphore table = 4;` và gọi `Wait(table)` trước khi lấy đũa, người thứ 5 bị block ở ngoài -> tối đa 4 người cầm đũa trên bàn 5 chiếc đũa -> chắc chắn ít nhất 1 người lấy đủ 2 đũa, ăn xong, `Signal` trả đũa và trả ghế.",
+              "tip": "4 người ngồi bàn có 5 chiếc đũa -> theo nguyên lý Dirichlet chắc chắn ít nhất 1 người có đủ 2 đũa!"
+            },
+            {
+              "id": "C2_50",
+              "question": "[Bài tập code Slide 04 tr. 71–72; Câu 4.4b] Trong bài toán Người sản xuất – Người tiêu dùng (bộ đệm cỡ N), các cờ hiệu được khởi tạo như thế nào trong slide PTIT?",
+              "options": [
+                "`lock = 0`, `empty = N`, `full = 0`",
+                "`lock = 1`, `empty = 0`, `full = N` (trong đó `producer` gọi `wait(full)` trước `wait(lock)`, `consumer` gọi `wait(empty)` trước `wait(lock)`)",
+                "`lock = N`, `empty = 1`, `full = 1`",
+                "`lock = 1`, `empty = N`, `full = N`"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 45,
+              "explanation": "Slide 04 (tr. 71–72) & Câu 4.4b: `lock = 1` (đảm bảo loại trừ tương hỗ khi truy cập bộ đệm), `empty = 0` (đếm số sản phẩm hiện có / báo đệm chưa rỗng cho consumer), `full = N` (đếm số chỗ trống còn lại / báo đệm chưa đầy cho producer).",
+              "tip": "Chú ý ký hiệu riêng trong Slide PTIT tr. 71–72: `empty = 0` (đầu vào `consumer` gọi `wait(empty)`) và `full = N` (đầu vào `producer` gọi `wait(full)`)!"
+            },
+            {
+              "id": "C2_51",
+              "question": "[Bài tập code Câu 4.4b] Cho code của `producer()` theo Slide 04 (tr. 72):\n```c\nwait(full);\nwait(lock);\n<thêm 1 sản phẩm vào bộ đệm>\nsignal(lock);\nsignal(empty);\n```\nNếu lập trình viên viết nhầm ĐẢO NGƯỢC hai dòng đầu thành `wait(lock); wait(full);` (trong khi `consumer()` giữ nguyên `wait(empty); wait(lock);`), lỗi nghiêm trọng nào xảy ra khi bộ đệm ĐẦY?",
+              "options": [
+                "Không có lỗi gì, chỉ giúp chương trình chạy nhanh hơn",
+                "Bộ đệm tự động mở rộng kích thước từ `N` lên `2N`",
+                "Gây bế tắc (deadlock): `producer` giữ `lock = 0` rồi bị block ở `wait(full)` vì đệm đầy; `consumer` muốn lấy bớt hàng để nhả chỗ nhưng bị chặn vĩnh viễn ở `wait(lock)`",
+                "Chỉ `producer` bị block còn `consumer` vẫn vào lấy hàng bình thường"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 45,
+              "explanation": "Khi bộ đệm đầy (`full = 0`), nếu `producer` gọi `wait(lock)` trước thì nó chiếm giữ khóa `lock` rồi mới đi ngủ ở `wait(full)`. Lúc này `consumer` vào tới `wait(lock)` cũng bị ngủ theo -> không ai vào được đệm để lấy hàng và gọi `signal(full)` -> Deadlock!",
+              "tip": "Quy tắc bất biến trong Producer–Consumer: LUÔN kiểm tra `wait(full)`/`wait(empty)` TRƯỚC `wait(lock)`."
+            },
+            {
+              "id": "C2_52",
+              "question": "Theo Slide 04 (tr. 73) & Câu 4.5a, đặc điểm nào giúp Monitor đảm bảo loại trừ tương hỗ cho đoạn nguy hiểm một cách an toàn hơn Semaphore?",
+              "options": [
+                "Monitor chạy ở mức phần cứng giống lệnh `Test_and_Set`",
+                "Monitor cho phép nhiều tiến trình cùng lúc sửa biến cục bộ để tăng tốc",
+                "Monitor bắt buộc tiến trình phải tự viết cặp `Wait(mutex)` / `Signal(mutex)` trước mỗi hàm",
+                "Monitor là kiểu dữ liệu trừu tượng của ngôn ngữ lập trình bậc cao; tiến trình chỉ truy cập dữ liệu riêng qua hàm của monitor và tại mỗi thời điểm chỉ 1 tiến trình được thực hiện bên trong monitor"
+              ],
+              "correctIndex": 3,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 73) & Câu 4.5a: Monitor là KDL trừu tượng mức NNLT bậc cao gồm dữ liệu riêng, hàm khởi tạo và các phương thức. Tại mỗi thời điểm chỉ 1 tiến trình được chạy trong monitor; tiến trình khác gọi hàm monitor sẽ tự động xếp vào hàng đợi chung của monitor.",
+              "tip": "Monitor = KDL trừu tượng bậc cao + Tự động khóa mỗi thời điểm tối đa 1 tiến trình ở bên trong."
+            },
+            {
+              "id": "C2_53",
+              "question": "Trong Monitor (Slide 04, tr. 74–75), sự khác biệt quan trọng giữa `x.cwait()` và `x.csignal()` (so với `Wait`/`Signal` của Semaphore) là gì?",
+              "options": [
+                "`x.cwait()` phong tỏa tiến trình gọi vào hàng đợi của biến điều kiện `x` VÀ giải phóng Monitor cho tiến trình khác vào; còn `x.csignal()` nếu không có tiến trình nào đang bị phong tỏa ở hàng đợi `x` thì KHÔNG có tác dụng gì cả",
+                "`x.cwait()` không giải phóng Monitor; `x.csignal()` luôn cộng thêm 1 vào biến điều kiện `x` kể cả khi không có tiến trình chờ",
+                "`x.csignal()` đánh thức toàn bộ tất cả các tiến trình đang chờ ở mọi biến điều kiện khác nhau",
+                "`x.cwait()` chỉ dùng ngoài Monitor còn `x.csignal()` dùng trong hàm `main()`"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 45,
+              "explanation": "Slide 04 (tr. 75) & Câu 4.5a: `x.cwait()` xếp tiến trình vào hàng đợi của biến điều kiện `x` và giải phóng Monitor để tiến trình khác vào. `x.csignal()` giải phóng 1 tiến trình đang chờ trong hàng đợi của `x`, nhưng NẾU không có tiến trình bị phong tỏa thì `csignal` không có tác dụng gì cả (không lưu trạng thái như Semaphore).",
+              "tip": "`cwait` -> ngủ vào hàng đợi điều kiện & nhả Monitor; `csignal` khi hàng đợi trống -> 'nói vào khoảng không' (mất luôn, không cộng đếm)."
+            },
+            {
+              "id": "C2_54",
+              "question": "[Bài tập code Slide 04 tr. 77–79; Câu 4.5b] Cho các hàm trong `monitor BoundedBuffer`:\n```c\nvoid append(product x) {\n    if (count == N) notFull.cwait();\n    <Thêm một sản phẩm vào buffer>\n    count++;\n    notEmpty.csignal();\n}\nproduct take() {\n    if (count == 0) notEmpty.cwait();\n    <Lấy một sản phẩm x từ buffer>\n    count--;\n    notFull.csignal();\n}\n```\nKhi bộ đệm đang ĐẦY (`count == N`), tiến trình `producer` gọi `BoundedBuffer.append(x)` sẽ xảy ra điều gì?",
+              "options": [
+                "`producer` giữ chặt Monitor mãi mãi khiến `consumer` không gọi được `take()`",
+                "`producer` gọi `notFull.cwait()`, tự đưa mình vào hàng đợi của `notFull` và giải phóng Monitor để `consumer` có thể gọi `take()`, lấy sản phẩm, giảm `count--` rồi gọi `notFull.csignal()` đánh thức `producer`",
+                "`producer` bỏ qua điều kiện `if` và ghi đè lên sản phẩm cũ",
+                "`notEmpty.csignal()` được gọi ngay cả khi `count == N` để đánh thức thêm `producer`"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 45,
+              "explanation": "Slide 04 (tr. 77–78) & Câu 4.5b: Khi `count == N`, `producer` gọi `notFull.cwait()` nên tạm dừng trong hàng đợi của `notFull` và NHẢ Monitor. Nhờ vậy `consumer` mới vào được `take()`, lấy hàng ra, giảm `count` và gọi `notFull.csignal()` đánh thức `producer` tiếp tục.",
+              "tip": "`append` chờ `notFull`, làm xong gọi `notEmpty.csignal()`. `take` chờ `notEmpty`, làm xong gọi `notFull.csignal()`."
+            },
+            {
+              "id": "C2_55",
+              "question": "Quan sát sơ đồ cấu trúc Monitor trong Slide 04 (tr. 76), một Monitor có thể tồn tại tối đa bao nhiêu 'hàng đợi chung của monitor' và bao nhiêu 'hàng đợi điều kiện'?",
+              "options": [
+                "0 hàng đợi chung và tối đa 1 hàng đợi điều kiện",
+                "Mỗi hàm thành viên trong Monitor có 1 hàng đợi chung riêng, không có hàng đợi điều kiện",
+                "1 hàng đợi chung ở cửa vào Monitor (cho các tiến trình chờ vào Monitor) và nhiều hàng đợi điều kiện riêng ứng với từng biến điều kiện (`condition x`, `condition y`...)",
+                "Chỉ có duy nhất 1 hàng đợi gộp chung cả cửa vào lẫn biến điều kiện"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 76): Sơ đồ Monitor gồm 1 hàng đợi chung của monitor (ở bên ngoài, chứa các tiến trình đợi được vào monitor) và các hàng đợi điều kiện bên trong ứng với từng biến điều kiện (`condition x`, `condition y`...).",
+              "tip": "Monitor có 2 loại hàng đợi: 1 hàng đợi chung ngoài cửa + N hàng đợi điều kiện bên trong."
+            }
+          ]
+        },
+        {
+          "id": "c2-p7",
+          "name": "Phần 2.7: Bế tắc (Deadlock), Thuật toán Người cho vay (Banker) & Đồ thị Chờ đợi",
+          "questions": [
+            {
+              "id": "C2_56",
+              "question": "Theo Slide 04 (tr. 81), bốn điều kiện nào phải ĐỒNG THỜI thỏa mãn mới dẫn đến tình trạng bế tắc (Deadlock)?",
+              "options": [
+                "Loại trừ tương hỗ; Tiến triển; Chờ đợi có giới hạn; Chờ đợi tích cực",
+                "Chia sẻ tài nguyên; Có phân phối lại; Đa chương trình; Phân trang theo nhu cầu",
+                "Cấm ngắt; Lệnh Test_and_Set; Cờ hiệu âm; Giám sát Monitor",
+                "Loại trừ tương hỗ; Giữ và chờ; Không có phân phối lại (no preemption); Chờ đợi vòng tròn"
+              ],
+              "correctIndex": 3,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 81) & Câu 1.11: Bế tắc xảy ra khi 4 điều kiện đồng thời thỏa mãn: (1) Loại trừ tương hỗ, (2) Giữ và chờ, (3) Không có phân phối lại, (4) Chờ đợi vòng tròn.",
+              "tip": "4 điều kiện Deadlock: Loại trừ tương hỗ + Giữ và chờ + Không phân phối lại + Chờ đợi vòng tròn."
+            },
+            {
+              "id": "C2_57",
+              "question": "Trong chiến lược 'Ngăn ngừa bế tắc' (phá ít nhất 1 trong 4 điều kiện ở Slide 04, tr. 83–85; Câu 2.7), phát biểu nào sau đây ĐÚNG?",
+              "options": [
+                "'Loại trừ tương hỗ' không thể ngăn ngừa được; để phá 'Giữ và chờ' thì yêu cầu nhận đủ toàn bộ tài nguyên trước hoặc chỉ xin khi không giữ tài nguyên nào; để phá 'Chờ đợi vòng tròn' thì đánh số thứ tự tài nguyên R1 < R2 < ... < Rn và chỉ được xin Rj với j > i",
+                "Điều kiện 'Loại trừ tương hỗ' dễ dàng ngăn ngừa nhất bằng cách cho 2 tiến trình in chung 1 trang giấy",
+                "Để phá 'Chờ đợi vòng tròn', tiến trình đã giữ R5 vẫn được phép xin tiếp R2 để quay ngược vòng",
+                "Ngăn ngừa bế tắc luôn giúp sử dụng tài nguyên hiệu quả tối đa và tăng hiệu năng tiến trình hơn phòng tránh bế tắc"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 45,
+              "explanation": "Slide 04 (tr. 83–86): Loại trừ tương hỗ không thể ngăn ngừa (vì bản chất tài nguyên nguy hiểm). Phá Giữ & chờ: cấp hết 1 lần hoặc giải phóng tài nguyên đang giữ trước khi xin mới. Phá Chờ đợi vòng tròn: sắp thứ tự R1..Rn và chỉ xin theo chiều chỉ số tăng dần (j > i). Nhược điểm của ngăn ngừa là dùng tài nguyên kém hiệu quả, giảm hiệu năng.",
+              "tip": "Loại trừ tương hỗ: KHÔNG ngăn ngừa được. Giữ & chờ: xin hết hoặc trả hết trước khi xin. Vòng tròn: xin theo thứ tự tăng dần j > i."
+            },
+            {
+              "id": "C2_58",
+              "question": "So sánh 'Phòng tránh bế tắc' với 'Ngăn ngừa bế tắc' (Slide 04, tr. 82, 86; Câu 4.6), điểm khác biệt chính là gì?",
+              "options": [
+                "Phòng tránh bế tắc cấm toàn bộ cả 4 điều kiện xảy ra bế tắc",
+                "Phòng tránh bế tắc cho phép 3 điều kiện đầu xảy ra nhưng kiểm tra từng yêu cầu dựa trên thông tin nhu cầu tối đa để đảm bảo trạng thái bế tắc không bao giờ đạt tới (linh hoạt, hiệu quả tài nguyên cao hơn nhưng tính toán phức tạp)",
+                "Phòng tránh bế tắc để bế tắc xảy ra rồi mới kết thúc tiến trình",
+                "Phòng tránh bế tắc không cần biết trước số lượng tài nguyên tối đa tiến trình yêu cầu"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 86) & Câu 4.6: Phòng tránh bế tắc cho phép 3 điều kiện đầu xảy ra, yêu cầu tiến trình khai báo số lượng tối đa tài nguyên cần dùng rồi xem xét từng yêu cầu cụ thể để luôn giữ hệ thống ở trạng thái an toàn -> linh hoạt và hiệu quả tài nguyên cao hơn ngăn ngừa, nhưng tính toán phức tạp.",
+              "tip": "Ngăn ngừa = đặt luật cứng (kém hiệu quả); Phòng tránh = cho giữ 3 điều kiện đầu nhưng soi trước bằng Banker."
+            },
+            {
+              "id": "C2_59",
+              "question": "Trong thuật toán Người cho vay (Banker's Algorithm - Slide 04, tr. 87–88, 91), công thức tính ma trận lượng tài nguyên còn cần cấp `C[i][j]` và điều kiện chọn tiến trình `i` ở bước kiểm tra an toàn là gì?",
+              "options": [
+                "`C[i][j] = M[i][j] + D[i][j]`; chọn `i` khi `F[i] == true` và `C[i][j] >= W[j]`",
+                "`C[i][j] = D[i][j] - M[i][j]`; cập nhật `W = W - M[i]`",
+                "`C[i][j] = M[i][j] - D[i][j]`; ở bước lặp tìm `i` có `F[i] == false` và `C[i][j] <= W[j]` với mọi `j`, sau đó cập nhật `W = W + D[i]` và `F[i] = true`",
+                "`C[i][j] = A[j] - D[i][j]`; cập nhật `W = W + C[i]`"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 45,
+              "explanation": "Slide 04 (tr. 88, 91): `C[i][j] = M[i][j] - D[i][j]` (Còn cần = Tối đa - Đã cấp). Thuật toán an toàn khởi tạo `W = A`, `F[i] = false`; lặp tìm `i` thỏa `F[i] == false` và `C[i][j] <= W[j]` với mọi `j`, cập nhật `W = W + D[i]` (thu hồi tài nguyên đã cấp khi tiến trình xong) và `F[i] = true`.",
+              "tip": "Banker: `C = M - D`; `W = A`; đủ `C[i] <= W` thì cho chạy xong để thu về `W += D[i]`."
+            },
+            {
+              "id": "C2_60",
+              "question": "[Bài tập Banker - Slide 04 tr. 90] Hệ thống có 3 tài nguyên (X, Y, Z) ban đầu (10, 5, 7). Hiện có: Còn lại A = (3, 3, 4); Đã cấp D: P1(0,1,0), P2(2,0,0), P3(3,0,2), P4(2,1,1); Còn cần C: P1(7,4,3), P2(1,2,2), P3(6,0,0), P4(0,1,1). Nếu P1 yêu cầu cấp thêm `(0, 3, 0)`, quyết định của thuật toán Banker là gì?",
+              "options": [
+                "Đồng ý cấp ngay vì hệ thống chuyển sang trạng thái an toàn với chuỗi P1 -> P2 -> P3 -> P4",
+                "Đồng ý cấp vì P2 chỉ cần `(1, 2, 2)` nhỏ hơn `(3, 0, 4)`",
+                "Từ chối ngay từ đầu vì yêu cầu `(0, 3, 0)` lớn hơn số tài nguyên Còn lại `(3, 3, 4)`",
+                "Từ chối (hoãn) yêu cầu `(0, 3, 0)` vì sau khi giả sử cấp thì `Còn lại = (3, 0, 4)` không đủ đáp ứng cho bất kỳ tiến trình nào hoàn thành (trạng thái không an toàn)"
+              ],
+              "correctIndex": 3,
+              "timeLimit": 60,
+              "explanation": "Slide 04 (tr. 90): Yêu cầu `(0,3,0)` <= Còn cần của P1 `(7,4,3)` và <= Còn lại `(3,3,4)`, nên ta giả sử cấp thử: Còn lại mới `A' = (3, 0, 4)`, Còn cần của P1 thành `(7,1,3)`. Kiểm tra với `W = (3,0,4)`: cả P1(7,1,3), P2(1,2,2), P3(6,0,0), P4(0,1,1) đều cần X>=6 hoặc Y>=1 trong khi `W` chỉ có `X=3, Y=0` -> không tiến trình nào hoàn thành -> Trạng thái KHÔNG an toàn -> Từ chối yêu cầu!",
+              "tip": "Kiểm tra Banker đừng quên thử giả sử cấp trước: khi Y về `0` mà cả 4 tiến trình đều cần Y>=1 hoặc X>=6 > 3 -> tắc ngay!"
+            },
+            {
+              "id": "C2_61",
+              "question": "[Bài 3 Banker - Slide 04 tr. 101] Với cùng bảng trạng thái: Còn lại A = (3, 3, 4); Đã cấp D: P1(0,1,0), P2(2,0,0), P3(3,0,2), P4(2,1,1); Còn cần C: P1(7,4,3), P2(1,2,2), P3(6,0,0), P4(0,1,1). Giả sử P2 yêu cầu cấp phát 1 tài nguyên Y và 2 tài nguyên Z, tức `(0, 1, 2)`. Yêu cầu của P2 có được đáp ứng không?",
+              "options": [
+                "Có được đáp ứng vì sau khi giả sử cấp thì `Còn lại = (3, 2, 2)` và tồn tại chuỗi an toàn (ví dụ: P2 -> P4 -> P1 -> P3)",
+                "Không được đáp ứng vì rơi vào trạng thái không an toàn",
+                "Không được đáp ứng vì `(0, 1, 2)` lớn hơn lượng còn cần của P2 `(1, 2, 2)`",
+                "Không được đáp ứng vì chỉ P4 xong được còn P1, P2, P3 đều kẹt"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 60,
+              "explanation": "Slide 04 (tr. 101): Kiểm tra `(0,1,2) <= C[P2]=(1,2,2)` và `<= A=(3,3,4)` đều thỏa. Giả sử cấp: `A' = (3, 2, 2)`, `D'[P2] = (2, 1, 2)`, `C'[P2] = (1, 1, 0)`. Với `W = (3, 2, 2)`: P2 xong trước `(1,1,0) <= (3,2,2)` -> `W = (5, 3, 4)`; tiếp P4 `(0,1,1) <= (5,3,4)` -> `W = (7, 4, 5)`; tiếp P1 `(7,4,3) <= (7,4,5)` -> `W = (7, 5, 5)`; cuối P3 `(6,0,0) <= (7,5,5)` -> `W = (10, 5, 7)`. Tìm được chuỗi an toàn -> ĐƯỢC ĐÁP ỨNG!",
+              "tip": "Bài 3 tr. 101: Sau khi cấp cho P2 `(0,1,2)`, `W = (3,2,2)` vẫn đủ nuôi P2 `(1,1,0)` xong luôn đầu tiên -> gỡ nút cả hệ thống!"
+            },
+            {
+              "id": "C2_62",
+              "question": "Khi sử dụng 'Đồ thị cấp phát tài nguyên' và 'Đồ thị chờ đợi' để phát hiện bế tắc (Slide 04, tr. 93–94; Câu 3.6), điều kiện áp dụng và cách biến đổi đồ thị nào sau đây ĐÚNG?",
+              "options": [
+                "Áp dụng cho mọi trường hợp kể cả khi mỗi dạng tài nguyên có hàng trăm bản sao; giữ nguyên các nút tài nguyên trên đồ thị chờ đợi",
+                "Áp dụng khi mỗi dạng tài nguyên chỉ có 1 tài nguyên duy nhất; xây dựng đồ thị chờ đợi bằng cách bỏ các nút tài nguyên và nhập các cung đi qua nút bị bỏ, rồi dùng thuật toán tìm chu trình trên đồ thị có hướng",
+                "Nếu đồ thị chờ đợi có chu trình thì chứng tỏ hệ thống chắc chắn KHÔNG có bế tắc",
+                "Cạnh đi từ tài nguyên R tới tiến trình P có nghĩa là tiến trình P đang chờ xin tài nguyên R"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 45,
+              "explanation": "Slide 04 (tr. 93–94) & Câu 3.6: Khi mỗi dạng tài nguyên chỉ có 1 tài nguyên duy nhất, có thể rút gọn đồ thị cấp phát tài nguyên thành đồ thị chờ đợi (bỏ các nút tài nguyên và gộp 2 cung đi qua nó thành cung P_i -> P_j). Trên đồ thị chờ đợi này, sự tồn tại chu trình là điều kiện cần và đủ để có bế tắc.",
+              "tip": "Nhớ quy tắc: Mỗi loại chỉ có 1 tài nguyên duy nhất -> Đồ thị chờ đợi có CHU TRÌNH <=> Có BẾ TẮC!"
+            },
+            {
+              "id": "C2_63",
+              "question": "Trong đồ thị cấp phát tài nguyên ở Slide 04 (tr. 93–94), nếu có cung `P1 -> R1` và cung `R1 -> P2` thì khi chuyển sang đồ thị chờ đợi (bỏ nút `R1`), cung mới thu được mang ý nghĩa gì?",
+              "options": [
+                "`P2 -> P1` nghĩa là P2 đang giữ tài nguyên của P1",
+                "Xóa cả hai cung vì R1 đã bị loại bỏ",
+                "`P1 -> P2` nghĩa là P1 đang chờ đợi tài nguyên R1 mà P2 đang nắm giữ",
+                "`P1 <-> P2` nghĩa là hai tiến trình trao đổi thông điệp"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 93–94): `R1 -> P2` biểu diễn R1 đang được cấp cho P2; `P1 -> R1` biểu diễn P1 đang yêu cầu R1. Nhập hai cung qua nút `R1` thành cung `P1 -> P2` (P1 đang chờ P2). Trên hình tr. 94, chu trình `P1 -> P2 -> P3 -> P4 -> P1` (hoặc `P1 -> P2 -> P4 -> P1`) chứng tỏ hệ thống đang bị bế tắc.",
+              "tip": "Nối đuôi mũi tên: `P1 -> R1 -> P2` rút gọn thành `P1 -> P2` (P1 chờ P2)."
+            },
+            {
+              "id": "C2_64",
+              "question": "Theo Slide 04 (tr. 95), thuật toán phát hiện bế tắc có thể được gọi chạy ở những thời điểm nào để cân bằng giữa phát hiện kịp thời và hiệu năng hệ thống?",
+              "options": [
+                "Chạy ngay mỗi khi có bất kỳ lệnh cộng/trừ nào trong CPU",
+                "Chỉ chạy duy nhất 1 lần lúc BIOS mới khởi động máy",
+                "Chạy song song liên tục trong vòng `while(true)` giống chờ đợi tích cực",
+                "Chạy mỗi khi có yêu cầu cấp phát tài nguyên không được thỏa mãn (phát hiện ngay); hoặc giảm tần suất bằng cách chạy định kỳ (vài chục phút tới vài giờ) hoặc khi hiệu suất sử dụng CPU giảm dưới một ngưỡng"
+              ],
+              "correctIndex": 3,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 95): Bế tắc chỉ phát sinh sau một yêu cầu tài nguyên không được thỏa mãn -> có thể chạy ngay lúc đó, nhưng để tránh giảm hiệu năng hệ thống thường giảm tần suất xuống theo chu kỳ (vài chục phút đến vài giờ) hoặc khi hiệu suất sử dụng CPU tụt xuống dưới ngưỡng.",
+              "tip": "Không chạy liên tục tốn hiệu năng -> chạy theo chu kỳ hoặc khi thấy hiệu suất CPU tụt ngưỡng!"
+            },
+            {
+              "id": "C2_65",
+              "question": "Khi đã phát hiện ra bế tắc, Slide 04 (tr. 96) liệt kê những phương án xử lý/khôi phục nào?",
+              "options": [
+                "Kết thúc tất cả tiến trình bị bế tắc; Kết thúc lần lượt từng tiến trình đến khi hết bế tắc; Khôi phục tiến trình về điểm kiểm tra trước khi bị bế tắc; Hoặc lần lượt thu hồi tài nguyên từ các tiến trình bế tắc",
+                "Chỉ có duy nhất một cách là tắt nguồn máy tính rút phích cắm",
+                "Chạy lại thuật toán Peterson cho 5 tiến trình",
+                "Chuyển toàn bộ các tiến trình từ trạng thái Chờ đợi thẳng sang trạng thái Chạy"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 30,
+              "explanation": "Slide 04 (tr. 96): Có 4 cách xử lý bế tắc: (1) Kết thúc tất cả tiến trình bế tắc; (2) Kết thúc lần lượt từng tiến trình (và chạy lại thuật toán phát hiện sau mỗi lần); (3) Khôi phục (rollback) về điểm kiểm tra trước đó (lưu ý có thể lại rơi vào bế tắc tiếp); (4) Lần lượt thu hồi tài nguyên cho tới khi hết bế tắc.",
+              "tip": "4 cách gỡ bế tắc: Giết hết / Giết dần từng anh / Rollback về checkpoint / Thu hồi dần tài nguyên."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

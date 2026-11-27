@@ -1,0 +1,754 @@
+{
+  "title": "Ngân hàng Tự kiểm tra Hệ Điều Hành - Chương 1 (Bản mở rộng 50 câu)",
+  "description": "Bản luyện tập mở rộng Chương 1 gồm 38 câu nền tảng (Phần 1.1–1.6) và 12 câu mức độ trung bình đổi góc nhìn (Phần 1.7).",
+  "chapters": [
+    {
+      "id": "chuong-1-50cau",
+      "name": "Chương 1 (Mở rộng 50 câu): Giới thiệu chung",
+      "sections": [
+        {
+          "id": "c1-p1",
+          "name": "Phần 1.1: Thành phần hệ thống máy tính & Hai chức năng cơ bản của HĐH",
+          "questions": [
+            {
+              "id": "C1_01",
+              "question": "Theo mô hình phân tầng các thành phần của hệ thống máy tính (Slide Chương 1, trang 9), thứ tự đúng từ tầng thấp nhất đến tầng cao nhất là gì?",
+              "options": [
+                "Phần cứng -> Hệ điều hành -> Chương trình ứng dụng/hệ thống và tiện ích -> Người sử dụng",
+                "Hệ điều hành -> Phần cứng -> Chương trình ứng dụng -> Người sử dụng",
+                "Phần cứng -> Chương trình ứng dụng -> Hệ điều hành -> Người sử dụng",
+                "Chương trình hệ thống -> Phần cứng -> Hệ điều hành -> Người sử dụng"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 30,
+              "explanation": "Hệ thống máy tính gồm 4 tầng từ dưới lên: Phần cứng (cung cấp tài nguyên tính toán) -> Hệ điều hành (phần mềm trung gian) -> Chương trình ứng dụng, chương trình hệ thống và tiện ích -> Người sử dụng.",
+              "tip": "Nhớ quy tắc 'Phần cứng làm nền, HĐH làm cầu nối ở giữa phần cứng và ứng dụng/người dùng'."
+            },
+            {
+              "id": "C1_02",
+              "question": "Hệ điều hành đóng vai trò trung gian giữa người sử dụng và phần cứng máy tính nhằm đạt mục tiêu chính nào?",
+              "options": [
+                "Giúp người dùng tự lập trình trực tiếp với thanh ghi phần cứng nhanh hơn",
+                "Làm cho việc sử dụng hệ thống máy tính được thuận lợi (tiện lợi) và hiệu quả",
+                "Thay thế hoàn toàn phần cứng trong các phép toán số học và logic",
+                "Loại bỏ nhu cầu sử dụng các chương trình ứng dụng trên máy tính"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Theo khái niệm HĐH (Câu 1.4 & 3.1), HĐH là hệ thống phần mềm trung gian giúp khai thác phần cứng một cách thuận lợi (dễ dùng) và hiệu quả (tối ưu tài nguyên).",
+              "tip": "Hai từ khóa vàng luôn đi cùng khái niệm HĐH là: 'Thuận lợi (tiện lợi)' và 'Hiệu quả'."
+            },
+            {
+              "id": "C1_03",
+              "question": "Hai chức năng cơ bản nhất của Hệ điều hành được nêu trong giáo trình và ngân hàng câu hỏi PTIT là gì?",
+              "options": [
+                "Biên dịch mã nguồn và thiết kế giao diện đồ họa",
+                "Quản lý tài nguyên và Quản lý việc thực hiện các chương trình",
+                "Kết nối mạng Internet và diệt virus bảo vệ dữ liệu",
+                "Quản lý người dùng và sao lưu cơ sở dữ liệu"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Câu 3.1 và Slide trang 10 nêu rõ HĐH thực hiện 2 chức năng cơ bản: (1) Quản lý tài nguyên và (2) Quản lý việc thực hiện các chương trình.",
+              "tip": "Nhớ cặp chức năng cốt lõi: 'Giữ của (Quản lý tài nguyên) + Điều hành việc (Quản lý thực hiện chương trình)'."
+            },
+            {
+              "id": "C1_04",
+              "question": "Trong chức năng Quản lý tài nguyên của HĐH, nhóm các tài nguyên phần cứng cơ bản nào được HĐH trực tiếp quản lý và phân phối?",
+              "options": [
+                "Chỉ gồm bộ xử lý (CPU) và chuột, bàn phím",
+                "Bộ xử lý (CPU), bộ nhớ chính, bộ nhớ ngoài (các đĩa) và các thiết bị vào/ra",
+                "Chỉ gồm bộ nhớ chính (RAM) và các file văn bản",
+                "Các trình biên dịch, trình liên kết và trình duyệt web"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Theo Slide trang 11 và Câu 3.1, các tài nguyên hệ thống gồm: bộ xử lý (CPU), bộ nhớ chính, bộ nhớ ngoài (các đĩa) và các thiết bị vào/ra.",
+              "tip": "Nhớ bộ tứ tài nguyên kinh điển: CPU - RAM (bộ nhớ chính) - Đĩa (bộ nhớ ngoài) - I/O (vào/ra)."
+            },
+            {
+              "id": "C1_05",
+              "question": "Khi thực hiện chức năng quản lý tài nguyên đối với việc lưu trữ thông tin trên đĩa, hệ điều hành cần thực hiện công việc nào sau đây?",
+              "options": [
+                "Ghi dữ liệu ngẫu nhiên vào bất kỳ sector nào kể cả vùng đang chứa file khác",
+                "Biết những vùng nào trên đĩa chưa sử dụng để ghi và tính toán vị trí sao cho truy cập nhanh nhất",
+                "Yêu cầu người dùng tự nhớ địa chỉ vật lý từng track và sector trên đĩa",
+                "Xóa toàn bộ các chương trình khác trước khi ghi một file mới"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Ví dụ trong Slide trang 11 (Câu 3.1): để lưu thông tin trên đĩa, HĐH phải theo dõi vùng trống chưa sử dụng để ghi lên đó, không xâm phạm tài nguyên chương trình khác, đồng thời tính toán cách ghi để truy cập nhanh nhất.",
+              "tip": "Quản lý tài nguyên gồm 3 ý: Lưu tình trạng trống/đã cấp -> Phân phối hiệu quả -> Bảo vệ không xâm phạm nhau."
+            },
+            {
+              "id": "C1_06",
+              "question": "Khi nói HĐH tạo ra 'máy ảo' (virtual machine) để hỗ trợ chức năng quản lý việc thực hiện các chương trình, phát biểu nào sau đây KHÔNG ĐÚNG?",
+              "options": [
+                "Máy ảo là máy logic với các tài nguyên ảo mô phỏng tài nguyên thực bằng phần mềm",
+                "Máy ảo cung cấp các dịch vụ cơ bản tương tự như tài nguyên thực",
+                "Số lượng tài nguyên ảo do HĐH tạo ra luôn phải nhỏ hơn hoặc bằng số lượng tài nguyên thực",
+                "Máy ảo giúp môi trường chạy chương trình thuận lợi và dễ sử dụng hơn"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 45,
+              "explanation": "Theo Slide trang 13 và Câu 3.1, máy ảo sử dụng tài nguyên ảo mô phỏng tài nguyên thực bằng phần mềm, dễ dùng hơn và số lượng tài nguyên ảo CÓ THỂ LỚN HƠN số lượng tài nguyên thực (ví dụ nhiều tiến trình dùng CPU ảo/bộ nhớ ảo).",
+              "tip": "Tài nguyên ảo mô phỏng bằng phần mềm nên có thể 'nhân bản' nhiều hơn tài nguyên phần cứng thật."
+            }
+          ]
+        },
+        {
+          "id": "c1-p2",
+          "name": "Phần 1.2: Dịch vụ HĐH, Khởi động (Booting) & Giao diện lập trình (System Call)",
+          "questions": [
+            {
+              "id": "C1_07",
+              "question": "Giao diện lập trình của hệ điều hành (cho phép chương trình ứng dụng yêu cầu dịch vụ từ HĐH) bao gồm thành phần cốt lõi nào?",
+              "options": [
+                "Các câu lệnh SQL truy vấn cơ sở dữ liệu",
+                "Các lời gọi hệ thống (System call)",
+                "Các phím tắt trên giao diện đồ họa GUI",
+                "Các cổng kết nối vật lý USB và HDMI"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Theo Câu 1.1 và Slide trang 22: Giao diện lập trình của HĐH bao gồm các lời gọi hệ thống (system call) — là các lệnh đặc biệt mà chương trình ứng dụng gọi khi cần yêu cầu HĐH thực hiện một việc gì đó.",
+              "tip": "Người dùng dùng CLI/GUI; còn Chương trình/Lập trình viên giao tiếp với HĐH qua 'Lời gọi hệ thống (System call)'."
+            },
+            {
+              "id": "C1_08",
+              "question": "Quan sát sơ đồ minh họa hàm `printf()` trong thư viện C chuẩn (Slide trang 23), quá trình gọi lời gọi hệ thống diễn ra như thế nào?",
+              "options": [
+                "Chương trình ở user mode gọi hàm trong standard C library, thư viện gọi system call `write()` ở kernel mode rồi trả kết quả về",
+                "Hàm `printf()` chạy trực tiếp ở kernel mode mà không cần qua thư viện hệ thống",
+                "Thư viện chuẩn C chuyển hệ điều hành từ kernel mode về user mode để in ra màn hình",
+                "Người lập trình phải tự viết mã hợp ngữ thay thế hoàn toàn thư viện C"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 45,
+              "explanation": "Lời gọi hệ thống được thực hiện qua các thư viện hàm gọi là thư viện hệ thống (ví dụ Standard C library). Khi ứng dụng ở User mode gọi `printf()`, thư viện sẽ gọi `write()` system call để chuyển vào Kernel mode thực thi rồi quay lại User mode.",
+              "tip": "Nhớ luồng: Ứng dụng (User mode) -> Thư viện hệ thống (`printf`) -> System call (`write`) trong Kernel mode."
+            },
+            {
+              "id": "C1_09",
+              "question": "Quá trình tải và chạy hệ điều hành khi máy tính mới khởi động (booting) theo Câu 3.2 diễn ra theo đúng trình tự nào?",
+              "options": [
+                "HĐH tự chạy trên đĩa cứng -> BIOS kiểm tra RAM -> Chạy chương trình tải",
+                "BIOS kích hoạt chương trình tải (bootloader) ở vị trí xác định -> Bootloader nạp HĐH vào RAM -> Chuyển quyền điều khiển cho HĐH",
+                "Người dùng gõ lệnh nạp nhân -> Bootloader tắt BIOS -> Chạy giao diện đồ họa",
+                "CPU đọc trực tiếp toàn bộ file ứng dụng trước rồi mới nạp Bootloader"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 45,
+              "explanation": "4 bước tải và chạy HĐH (Câu 3.2): (1) Bootloader lưu ở vị trí xác định trên bộ nhớ ngoài (VD sector đầu ổ cứng); (2) Khi bật máy, BIOS đọc và chạy bootloader; (3) Bootloader nạp các thành phần cần thiết của HĐH vào bộ nhớ trong (RAM); (4) Chuyển quyền điều khiển cho HĐH.",
+              "tip": "Chuỗi khởi động 3 chặng: BIOS -> Bootloader (trình mồi) -> Hệ điều hành trong RAM."
+            },
+            {
+              "id": "C1_10",
+              "question": "Khi so sánh các dịch vụ do hệ điều hành cung cấp (Slide trang 15), nhận xét nào sau đây đúng về MS-DOS và Windows NT?",
+              "options": [
+                "Mọi hệ điều hành đều cung cấp số lượng dịch vụ giống hệt nhau",
+                "MS-DOS cung cấp dịch vụ bảo mật rất mạnh, còn Windows NT không có bảo mật",
+                "Các dịch vụ thay đổi theo từng HĐH: MS-DOS không cung cấp dịch vụ bảo mật, trong khi Windows NT rất chú trọng dịch vụ này",
+                "Cả MS-DOS và Windows NT đều chỉ có giao diện dòng lệnh, không có dịch vụ file"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 30,
+              "explanation": "Slide trang 15 chỉ rõ các dịch vụ có thể thay đổi theo từng HĐH: ví dụ MS-DOS không cung cấp dịch vụ về bảo mật trong khi Windows NT lại rất chú trọng tới dịch vụ này.",
+              "tip": "MS-DOS = đơn giản, đơn nhiệm, KHÔNG bảo mật; Windows NT = đa nhiệm, RẤT chú trọng bảo mật."
+            },
+            {
+              "id": "C1_11",
+              "question": "Vì sao HĐH cung cấp dịch vụ 'Thực hiện các thao tác vào/ra dữ liệu' cho các chương trình ứng dụng (Slide trang 18)?",
+              "options": [
+                "Vì chương trình ứng dụng không bao giờ có nhu cầu đọc/ghi dữ liệu với đĩa",
+                "Để tránh cho chương trình ứng dụng phải làm việc trực tiếp với phần cứng đĩa và thiết bị ngoại vi phức tạp",
+                "Để vô hiệu hóa toàn bộ thiết bị ngoại vi khi máy tính đang chạy",
+                "Vì phần cứng chỉ chấp nhận dữ liệu dạng văn bản thuần túy"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Slide trang 18: Chương trình có nhu cầu I/O với đĩa và thiết bị ngoại vi; để tránh cho chương trình phải tự làm việc trực tiếp với phần cứng, yêu cầu I/O được giao cho HĐH thực hiện.",
+              "tip": "HĐH đứng ra làm I/O hộ ứng dụng để che giấu sự phức tạp của phần cứng và đảm bảo an toàn."
+            },
+            {
+              "id": "C1_12",
+              "question": "Trong danh sách dịch vụ điển hình của HĐH (Slide trang 19), hai dịch vụ 'Truyền thông' và 'Phát hiện & xử lý lỗi' tương ứng với mô tả nào?",
+              "options": [
+                "Truyền thông: chỉ gửi email; Xử lý lỗi: sửa lại mã nguồn C bị lỗi cú pháp",
+                "Truyền thông: liên lạc bằng thông điệp hoặc qua bộ nhớ dùng chung; Xử lý lỗi: phát hiện kịp thời lỗi phần cứng/phần mềm để hệ thống ổn định, an toàn",
+                "Truyền thông: kết nối màn hình với chuột; Xử lý lỗi: tự động mua mới phần cứng hỏng",
+                "Truyền thông: nén file trên đĩa; Xử lý lỗi: xóa toàn bộ tiến trình đang chạy"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Slide trang 19: Truyền thông cung cấp dịch vụ thiết lập liên lạc và truyền thông tin dưới dạng thông điệp hoặc qua bộ nhớ dùng chung; Phát hiện & xử lý lỗi (hết bộ nhớ, mất điện, máy in hết mực/giấy, lỗi phần mềm) giúp hệ thống hoạt động ổn định, an toàn.",
+              "tip": "Truyền thông trong OS có 2 kênh kinh điển: Thông điệp (message) & Bộ nhớ dùng chung (shared memory)."
+            }
+          ]
+        },
+        {
+          "id": "c1-p3",
+          "name": "Phần 1.3: Quá trình phát triển & Mô hình HĐH (Mẻ, Đa chương trình, Chia sẻ thời gian)",
+          "questions": [
+            {
+              "id": "C1_13",
+              "question": "Ở các hệ thống máy tính đơn giản những năm 40–50 của thế kỷ trước (Slide trang 24), việc nạp chương trình được thực hiện như thế nào?",
+              "options": [
+                "Nạp tự động qua mạng LAN và bộ nhớ ảo",
+                "Thực hiện thủ công nhờ công tắc, mạch hàn sẵn, bìa đục lỗ và chưa có HĐH",
+                "Thực hiện qua trình giám sát monitor nằm trong RAM",
+                "Thông qua giao diện đồ họa GUI và chuột máy tính"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Slide trang 24: Thời kỳ những năm 40–50, vào/ra thủ công, nạp chương trình bằng công tắc, mạch hàn sẵn, bìa đục lỗ; lập trình viên tương tác trực tiếp phần cứng nên máy tính thời kỳ này chưa có HĐH.",
+              "tip": "Thập niên 40–50 = thủ công (công tắc, bìa đục lỗ) = CHƯA có HĐH."
+            },
+            {
+              "id": "C1_14",
+              "question": "Kỹ thuật xử lý theo mẻ (lô) hoạt động theo nguyên tắc nào và mang lại ưu điểm gì (Câu 1.2)?",
+              "options": [
+                "Chia nhỏ thời gian CPU thành từng lát cắt cho người dùng tương tác trực tiếp",
+                "Gom các chương trình có yêu cầu giống nhau thành mẻ trên băng từ để chạy lần lượt; giảm đáng kể thời gian chuyển đổi giữa các chương trình, tăng hiệu suất CPU",
+                "Nạp toàn bộ hệ điều hành đồ họa lên mạng Internet",
+                "Chạy song song tất cả các chương trình trên nhiều màn hình cảm ứng"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Câu 1.2 và Slide trang 25: Xử lý theo mẻ phân các chương trình có yêu cầu giống nhau thành mẻ, nạp vào băng từ để máy thực hiện lần lượt. Nhờ tự động chuyển sang chương trình kế tiếp, nó giảm thời gian chuyển đổi và tận dụng công suất máy.",
+              "tip": "Mẻ (Batch) = gom các job giống nhau vào băng từ -> chạy lần lượt -> giảm thời gian chuyển đổi giữa 2 job."
+            },
+            {
+              "id": "C1_15",
+              "question": "Hệ thống xử lý theo mẻ (lô) có cần hệ điều hành không? Nếu có thì thành phần nào đóng vai trò hệ điều hành?",
+              "options": [
+                "Không cần bất kỳ hệ điều hành nào vì băng từ tự điều khiển CPU",
+                "Có; chương trình giám sát (monitor) nằm thường trực trong bộ nhớ chính là dạng đơn giản nhất của hệ điều hành",
+                "Có; hệ điều hành chia sẻ thời gian với giao diện đồ họa nhiều cửa sổ",
+                "Không cần vì người vận hành tự bật công tắc sau mỗi lệnh"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Theo Câu 1.2 (Ngân hàng PTIT): Hệ thống xử lý theo mẻ VẪN cần HĐH. Thực tế, chương trình giám sát (monitor) nằm thường trực trong bộ nhớ để tự động nạp chương trình tiếp theo khi chương trình trước kết thúc chính là dạng đơn giản nhất của HĐH.",
+              "tip": "Nhớ câu hỏi bẫy: 'Xử lý theo mẻ có cần HĐH không?' -> CÓ, đó chính là chương trình giám sát (Monitor)!"
+            },
+            {
+              "id": "C1_16",
+              "question": "Cơ chế giúp hệ điều hành đa chương trình (multiprogramming) đạt hiệu suất sử dụng CPU cao hơn đơn chương trình là gì (Câu 1.3 & 2.5)?",
+              "options": [
+                "Bắt CPU chờ đợi cho đến khi chương trình hiện tại hoàn tất thao tác vào/ra rồi mới làm việc tiếp",
+                "Chứa đồng thời nhiều chương trình trong bộ nhớ; khi một chương trình dừng chờ vào/ra, HĐH chuyển CPU sang chạy chương trình khác",
+                "Tăng xung nhịp phần cứng CPU lên gấp đôi mỗi khi có thao tác I/O",
+                "Xóa bỏ hoàn toàn các thao tác vào/ra của mọi chương trình"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Trong đa chương trình, nhiều chương trình cùng ở trong bộ nhớ. Khi chương trình A dừng chờ I/O, thay vì để CPU nhàn rỗi như đơn chương trình, HĐH chuyển CPU sang chạy B, C... giúp giảm thời gian chạy không tải của CPU.",
+              "tip": "Đơn chương trình: CPU rỗi khi chờ I/O. Đa chương trình: 1 anh chờ I/O thì CPU nhảy sang chạy anh khác!"
+            },
+            {
+              "id": "C1_17",
+              "question": "Khi sử dụng kỹ thuật đa chương trình, yêu cầu bắt buộc đối với phần cứng máy tính là gì (Câu 1.3)?",
+              "options": [
+                "Phải có màn hình độ phân giải cao và card âm thanh",
+                "Phải hỗ trợ khả năng vào/ra bằng ngắt (interrupt) và cơ chế DMA (Direct Memory Access)",
+                "Phải có ít nhất 8 bộ xử lý vật lý và ổ đĩa quang",
+                "Phải hỗ trợ bàn phím cơ và kết nối Bluetooth"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Theo Câu 1.3 và Slide trang 28: Đa chương trình đòi hỏi phần cứng hỗ trợ đặc biệt là khả năng vào/ra bằng ngắt và cơ chế DMA. Nếu không có hai cơ chế này, CPU sẽ phải trực tiếp điều khiển quá trình vào/ra dữ liệu.",
+              "tip": "Đa chương trình + Phần cứng = luôn đi với cặp bài trùng 'Ngắt (Interrupt) + DMA'."
+            },
+            {
+              "id": "C1_18",
+              "question": "Hạn chế chính của kỹ thuật đa chương trình cổ điển so với nhu cầu làm việc trực tiếp qua màn hình và bàn phím là gì (Slide trang 29)?",
+              "options": [
+                "Không thể lưu nhiều chương trình cùng lúc trong bộ nhớ",
+                "Không cho phép người dùng tương tác trực tiếp với hệ thống và không đảm bảo thời gian đáp ứng ngắn",
+                "Hiệu suất sử dụng CPU thấp hơn hệ thống đơn chương trình",
+                "Không thể sử dụng cơ chế ngắt và DMA"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Slide trang 29 nêu rõ: Mặc dù đa chương trình sử dụng hiệu quả CPU nhưng không cho người dùng tương tác trực tiếp với hệ thống và không đảm bảo thời gian đáp ứng ngắn từ lúc gõ lệnh đến lúc máy phản hồi.",
+              "tip": "Đa chương trình tối ưu CPU nhưng kém tương tác -> sinh ra Chia sẻ thời gian để tối ưu Thời gian đáp ứng."
+            },
+            {
+              "id": "C1_19",
+              "question": "Hệ điều hành chia sẻ thời gian (time-sharing) hoạt động dựa trên nguyên lý nào (Câu 1.5 / Slide trang 31)?",
+              "options": [
+                "Chạy từng chương trình từ đầu đến cuối theo đúng thứ tự trên băng từ",
+                "Là đa chương trình cải tiến: CPU lần lượt chạy các công việc theo từng 'lượng tử thời gian' ngắn với tần số chuyển đổi cao để nhiều người cùng tương tác trực tiếp",
+                "Chỉ phục vụ duy nhất 1 người dùng tại một thời điểm trên máy tính cá nhân",
+                "Cấm mọi ngắt đồng hồ để chương trình chạy liên tục không bị dừng"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Theo Câu 1.5 và Slide trang 31: Chia sẻ thời gian coi như đa chương trình cải tiến. CPU lần lượt thực hiện các công việc trong khoảng thời gian ngắn gọi là lượng tử thời gian với tần số chuyển đổi cao, tạo cảm giác mỗi người dùng có cả máy tính riêng.",
+              "tip": "Chia sẻ thời gian = Đa chương trình cải tiến + Lượng tử thời gian (time slice) + Tương tác trực tiếp."
+            }
+          ]
+        },
+        {
+          "id": "c1-p4",
+          "name": "Phần 1.4: Các thành phần cơ bản của hệ điều hành",
+          "questions": [
+            {
+              "id": "C1_20",
+              "question": "Trong Slide Chương 1 (trang 34), điểm khác biệt chính giữa 'Chương trình' và 'Tiến trình' là gì?",
+              "options": [
+                "Chương trình là thực thể động, còn tiến trình là thực thể tĩnh",
+                "Chương trình là thực thể tĩnh lưu trên đĩa, còn tiến trình là thực thể động đang thực hiện và được cấp tài nguyên (CPU, bộ nhớ)",
+                "Chương trình sở hữu nhiều CPU, còn tiến trình không sở hữu tài nguyên gì",
+                "Chương trình và tiến trình là hai tên gọi hoàn toàn giống nhau"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Bảng so sánh Slide trang 34: Chương trình là thực thể tĩnh, ghi dưới dạng bit/byte trên đĩa; Tiến trình là thực thể động đang xử lý, tính toán và được cấp tài nguyên như thời gian CPU, bộ nhớ.",
+              "tip": "Chương trình = 'file tĩnh nằm ngủ trên đĩa'; Tiến trình = 'đang chạy sống động trong RAM với CPU'."
+            },
+            {
+              "id": "C1_21",
+              "question": "Công việc nào sau đây thuộc chức năng của thành phần 'Quản lý tiến trình' trong hệ điều hành (Câu 2.1 & 3.3)?",
+              "options": [
+                "Ánh xạ file và thư mục sang bộ nhớ ngoài",
+                "Tạo và xóa tiến trình, tạm treo và khôi phục, đồng bộ hóa, liên lạc giữa các tiến trình và giải quyết bế tắc",
+                "Quản lý thiết bị mạng và cân bằng tải truyền thông",
+                "Thông dịch các lệnh gõ từ bàn phím của người dùng"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Slide trang 35 & Câu 3.3: Quản lý tiến trình gồm 5 nhóm việc: tạo/xóa tiến trình; tạm treo/khôi phục; đồng bộ hóa (lập lịch); tạo cơ chế liên lạc; giải quyết bế tắc.",
+              "tip": "Bất cứ gì liên quan đến sinh/diệt, treo/chạy lại, đồng bộ, liên lạc, bế tắc giữa các tiến trình -> Quản lý tiến trình."
+            },
+            {
+              "id": "C1_22",
+              "question": "Theo Slide trang 35 (Câu 3.3), 'Bế tắc' (trong mô tả thành phần quản lý tiến trình) được định nghĩa ngắn gọn là gì?",
+              "options": [
+                "Tình trạng CPU chạy quá nhanh khiến bộ nhớ chính bị tràn",
+                "Tình trạng chương trình đang cần tài nguyên nhưng phải chờ đợi mà không được cung cấp",
+                "Quá trình hệ điều hành tự động xóa các file tạm trên đĩa cứng",
+                "Việc chuyển đổi giao diện từ dòng lệnh sang đồ họa"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Slide trang 35 và Câu 3.3 định nghĩa: 'Bế tắc là chương trình đang cần tài nguyên nhưng nó chờ đợi mà không được cung cấp'.",
+              "tip": "Từ khóa của bế tắc (Deadlock): Cần tài nguyên -> Chờ đợi vô hạn -> Không được cấp."
+            },
+            {
+              "id": "C1_23",
+              "question": "Nhiệm vụ nào sau đây KHÔNG thuộc thành phần 'Quản lý bộ nhớ' của hệ điều hành (Slide trang 36)?",
+              "options": [
+                "Cung cấp và giải phóng bộ nhớ theo yêu cầu của các tiến trình",
+                "Quản lý không gian nhớ đã được cấp và không gian còn trống",
+                "Tạo ra bộ nhớ ảo và ánh xạ địa chỉ bộ nhớ ảo vào bộ nhớ thực",
+                "Quản lý các giao thức truyền thông và cân bằng tải mạng"
+              ],
+              "correctIndex": 3,
+              "timeLimit": 30,
+              "explanation": "Cung cấp/giải phóng bộ nhớ, theo dõi vùng cấp/trống, phân phối bộ nhớ giữa các tiến trình và tạo bộ nhớ ảo đều thuộc Quản lý bộ nhớ (Slide tr. 36). Giao thức truyền thông và cân bằng tải thuộc Hỗ trợ mạng và xử lý phân tán (Slide tr. 38).",
+              "tip": "Đọc kỹ câu hỏi phủ định 'KHÔNG thuộc' — thấy 'giao thức/mạng/cân bằng tải' là loại ra khỏi Quản lý bộ nhớ ngay."
+            },
+            {
+              "id": "C1_24",
+              "question": "Thành phần 'Quản lý hệ thống vào/ra' thực hiện việc quản lý các thiết bị ngoại vi thông qua công cụ nào để đơn giản hóa trao đổi thông tin (Slide trang 37)?",
+              "options": [
+                "Thông qua các chương trình điều khiển (driver)",
+                "Thông qua bộ nhớ ảo trên đĩa quang",
+                "Thông qua các câu lệnh của người dùng gõ trên shell",
+                "Thông qua bảng phân trang nhiều mức"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 30,
+              "explanation": "Slide trang 37 & Câu 3.3: Quản lý vào/ra quản lý thông qua các chương trình điều khiển, giúp đơn giản hóa và tăng hiệu quả quá trình trao đổi thông tin giữa tiến trình với thiết bị vào/ra.",
+              "tip": "Quản lý I/O <-> Chương trình điều khiển (Device Driver)."
+            },
+            {
+              "id": "C1_25",
+              "question": "Thành phần 'Giao diện với người dùng' trong Slide trang 38 được mô tả gắn liền với thành phần nào và ví dụ tương ứng trên Linux/Windows là gì?",
+              "options": [
+                "Hệ thống thông dịch lệnh; ví dụ `bash` của Linux và `command` của Windows",
+                "Trình điều khiển đĩa; ví dụ FAT32 của Linux và EXT3 của Windows",
+                "Bộ nhớ đệm TLB; ví dụ BIOS và UEFI",
+                "Cấu trúc vi nhân; ví dụ Microkernel của MS-DOS"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 30,
+              "explanation": "Slide trang 38 & Câu 3.3: Giao diện với người dùng chính là hệ thống thông dịch lệnh giúp máy tính hiểu và xử lý các chỉ thị/lệnh của người dùng; ví dụ `bash` của Linux và `command` của Windows.",
+              "tip": "Hệ thống thông dịch lệnh (Shell) = `bash` (Linux) / `command` (Windows)."
+            }
+          ]
+        },
+        {
+          "id": "c1-p5",
+          "name": "Phần 1.5: Nhân (Kernel), Chế độ nhân vs Chế độ người dùng & Thao tác đặc quyền",
+          "questions": [
+            {
+              "id": "C1_26",
+              "question": "Theo Slide trang 40 và Câu 2.2, 'Nhân (Kernel)' của hệ điều hành là gì?",
+              "options": [
+                "Toàn bộ các phần mềm ứng dụng văn phòng được cài sẵn trên máy",
+                "Phần cốt lõi thực hiện các chức năng cơ bản, quan trọng nhất của HĐH và thường xuyên được giữ trong bộ nhớ",
+                "Chương trình tiện ích chỉ được tải vào bộ nhớ khi người dùng mở file văn bản",
+                "Bộ vi xử lý vật lý nằm trên bo mạch chủ"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Nhân (kernel) chỉ gồm những thành phần quan trọng không thể thiếu, thực hiện chức năng cơ bản nhất của HĐH, thường xuyên được giữ trong bộ nhớ và làm nhiệm vụ quản lý tài nguyên (liên lạc phần cứng – phần mềm).",
+              "tip": "Nhân = Cốt lõi nhất + Thường xuyên nằm trong RAM + Chạy ở chế độ đặc quyền."
+            },
+            {
+              "id": "C1_27",
+              "question": "Tại sao máy tính hiện đại phân biệt hai chế độ thực hiện chương trình: Chế độ nhân (đặc quyền) và Chế độ người dùng (Câu 2.2)?",
+              "options": [
+                "Để tăng dung lượng bộ nhớ ngoài trên ổ đĩa cứng",
+                "Để ngăn không cho chương trình ứng dụng vô tình hoặc cố ý thực hiện những thao tác làm ảnh hưởng tới hệ thống",
+                "Để buộc mọi chương trình ứng dụng đều có toàn quyền điều khiển phần cứng",
+                "Để loại bỏ hoàn toàn các lời gọi hệ thống"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Slide trang 41 & Câu 2.2: Việc phân biệt chế độ nhân và chế độ người dùng nhằm ngăn không cho chương trình ứng dụng (CTUD) vô tình hoặc cố ý thực hiện những thao tác làm ảnh hưởng tới toàn hệ thống.",
+              "tip": "Phân biệt 2 chế độ = Bảo vệ hệ thống trước lỗi vô tình hay phá hoại cố ý của CTUD."
+            },
+            {
+              "id": "C1_28",
+              "question": "So sánh quyền hạn của chương trình chạy trong Chế độ nhân và Chế độ người dùng (Slide trang 41), phát biểu nào chính xác?",
+              "options": [
+                "Chế độ người dùng có đầy đủ quyền truy cập phần cứng; chế độ nhân bị hạn chế",
+                "Cả hai chế độ đều có quyền truy cập phần cứng như nhau",
+                "Chế độ nhân có đầy đủ quyền truy cập và điều khiển phần cứng; chế độ người dùng bị hạn chế rất nhiều quyền truy cập và sử dụng phần cứng",
+                "Nhân của hệ điều hành luôn chạy ở chế độ người dùng để tiết kiệm điện"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 30,
+              "explanation": "Nhân chạy trong chế độ đặc quyền (chế độ nhân) với đầy đủ quyền truy cập và điều khiển phần cứng; còn chương trình chạy ở chế độ người dùng bị hạn chế rất nhiều quyền truy cập và sử dụng phần cứng.",
+              "tip": "Kernel mode = Full quyền phần cứng; User mode = Bị giới hạn quyền."
+            },
+            {
+              "id": "C1_29",
+              "question": "Trong các thao tác được liệt kê ở bài tập Slide Chương 1 (trang 54), thao tác nào KHÔNG cần thực hiện trong chế độ đặc quyền (có thể thực hiện ở chế độ người dùng)?",
+              "options": [
+                "Xóa bộ nhớ",
+                "Đọc đồng hồ thời gian thực (clock)",
+                "Đặt giờ cho bộ định thời gian (timer)",
+                "Cấm các ngắt"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Đọc đồng hồ thời gian thực (clock) chỉ là thao tác xem giờ, không làm thay đổi trạng thái hệ thống hay gây nguy hiểm nên không cần chế độ đặc quyền. Ngược lại, xóa bộ nhớ, đặt timer, cấm ngắt, I/O trực tiếp đều phải ở chế độ đặc quyền.",
+              "tip": "Phân biệt: 'Đọc clock' (xem giờ) = an toàn -> User mode; 'Đặt timer' (hẹn giờ ngắt CPU) = nguy hiểm -> Kernel mode!"
+            },
+            {
+              "id": "C1_30",
+              "question": "Tập hợp nào sau đây gồm TOÀN BỘ các thao tác bắt buộc phải thực hiện ở chế độ đặc quyền (Slide trang 54)?",
+              "options": [
+                "Xóa bộ nhớ; Đặt giờ cho timer; Cấm các ngắt; Trao đổi trực tiếp với thiết bị vào/ra; Chuyển từ chế độ người dùng sang chế độ đặc quyền",
+                "Đọc đồng hồ thời gian thực; Tính tổng hai số nguyên; Đọc biến cục bộ",
+                "Xóa bộ nhớ; Đọc đồng hồ thời gian thực; In chuỗi bằng hàm người dùng",
+                "Đọc đồng hồ thời gian thực; Gán giá trị cho biến cục bộ trong hàm main"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 45,
+              "explanation": "Theo đáp án bài tập trang 54 Slide 1, các thao tác (a) Xóa bộ nhớ, (c) Đặt giờ cho timer, (d) Cấm các ngắt, (e) Trao đổi thông tin trực tiếp với thiết bị vào/ra, (f) Chuyển từ chế độ người dùng sang chế độ đặc quyền đều phải thực hiện trong chế độ đặc quyền; chỉ (b) Đọc clock là không cần.",
+              "tip": "Nhớ quy tắc 5/6 ở Slide tr. 54: tất cả đều cần đặc quyền TRỪ 'Đọc đồng hồ (clock)'."
+            },
+            {
+              "id": "C1_31",
+              "question": "Vì sao thao tác 'Đặt giờ cho bộ định thời gian (timer)' và 'Cấm các ngắt' bắt buộc phải là lệnh đặc quyền của chế độ nhân?",
+              "options": [
+                "Vì đồng hồ thời gian thực chỉ hoạt động vào ban đêm",
+                "Vì nếu tiến trình người dùng tự ý cấm ngắt hoặc thay đổi timer, HĐH sẽ mất khả năng thu hồi CPU và tiến trình có thể độc chiếm máy vĩnh viễn",
+                "Vì phần cứng không cho phép biến đếm tăng lên trong chế độ nhân",
+                "Vì chỉ có chương trình soạn thảo văn bản mới cần đặt giờ cho timer"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 45,
+              "explanation": "Bộ định thời gian (timer) và cơ chế ngắt là công cụ giúp HĐH lấy lại quyền điều khiển CPU (đặc biệt trong hệ chia sẻ thời gian). Nếu CTUD ở user mode tự cấm ngắt hoặc chỉnh timer, nó sẽ độc chiếm CPU gây treo hệ thống.",
+              "tip": "Timer + Ngắt = 'công tắc an toàn' để HĐH giành lại CPU -> cấm User đụng vào!"
+            }
+          ]
+        },
+        {
+          "id": "c1-p6",
+          "name": "Phần 1.6: Cấu trúc HĐH (Nguyên khối, Phân lớp, Vi nhân) & Một số HĐH cụ thể",
+          "questions": [
+            {
+              "id": "C1_32",
+              "question": "Đặc điểm và ưu điểm nổi bật nhất của Hệ điều hành có cấu trúc nguyên khối là gì (Câu 2.3)?",
+              "options": [
+                "Chia thành nhiều lớp độc lập nên tốc độ chậm nhưng cực kỳ an toàn",
+                "Toàn bộ chương trình và dữ liệu của HĐH dùng chung một không gian nhớ; ưu điểm là tốc độ nhanh do không mất thời gian chuyển giữa các không gian nhớ",
+                "Nhân có kích thước cực nhỏ, mọi dịch vụ chạy ngoài không gian nhân",
+                "Có thể dễ dàng thêm bớt từng thành phần mà không ảnh hưởng toàn hệ thống"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Slide trang 43 & Câu 2.3: Trong cấu trúc nguyên khối, toàn bộ chương trình và dữ liệu HĐH có chung 1 không gian nhớ (tập hợp các thủ tục). Ưu điểm là nhanh vì không mất thời gian qua lại giữa các không gian nhớ.",
+              "tip": "Nguyên khối = Chung 1 nhà (1 không gian nhớ) -> Nhanh nhất, nhưng sập 1 chỗ là sập cả nhà!"
+            },
+            {
+              "id": "C1_33",
+              "question": "Nhược điểm nghiêm trọng của cấu trúc nguyên khối so với cấu trúc phân lớp và vi nhân là gì (Câu 2.3 & 2.4)?",
+              "options": [
+                "Tốc độ thực thi quá chậm vì phải qua nhiều lớp trung gian",
+                "Không an toàn (1 thành phần lỗi làm toàn hệ thống ngừng hoạt động), kém mềm dẻo, khó sửa đổi và khó xác định lỗi do thành phần nào",
+                "Không thể biên dịch bằng ngôn ngữ lập trình C",
+                "Chỉ chạy được trên máy tính có từ 16 CPU trở lên"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Slide trang 43: Cấu trúc nguyên khối không an toàn (bất kỳ thành phần nào sự cố thì toàn hệ thống không hoạt động được), không mềm dẻo, khó sửa đổi/thêm bớt và khi có lỗi rất khó xác định thành phần gây lỗi.",
+              "tip": "Nhược điểm nguyên khối: Không an toàn + Không mềm dẻo + Khó sửa/tìm lỗi."
+            },
+            {
+              "id": "C1_34",
+              "question": "Trong hệ điều hành có cấu trúc phân lớp (Slide trang 45), quy tắc liên lạc và sử dụng dịch vụ giữa các lớp là gì?",
+              "options": [
+                "Một lớp bất kỳ có thể gọi thẳng tới phần cứng mà không cần qua các lớp dưới",
+                "Mỗi lớp chỉ liên lạc với lớp nằm kề bên trên và kề bên dưới, và chỉ sử dụng dịch vụ do lớp ngay bên dưới cung cấp",
+                "Các lớp trên cung cấp dịch vụ cho lớp dưới thông qua vi nhân",
+                "Mọi lớp đều dùng chung một bảng thủ tục toàn cục không phân tầng"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Slide trang 45 & Câu 2.6: Các thành phần chia thành các lớp chồng lên nhau; mỗi lớp chỉ liên lạc với lớp kề trên và kề dưới, và chỉ có thể sử dụng dịch vụ do lớp nằm ngay bên dưới cung cấp.",
+              "tip": "Phân lớp = Giao tiếp theo hàng xóm sát vách (kề trên/kề dưới), dùng dịch vụ của tầng NGAY BÊN DƯỚI."
+            },
+            {
+              "id": "C1_35",
+              "question": "Ưu điểm và nhược điểm chính của cấu trúc phân lớp là gì (Câu 2.3 & 2.6)?",
+              "options": [
+                "Ưu: nhanh nhất trong các loại cấu trúc; Nhược: không chia nhỏ được chức năng",
+                "Ưu: chia nhỏ chức năng, dễ sử dụng, dễ sửa lỗi; Nhược: khó thiết kế (xác định số lớp và chức năng từng lớp) và tốc độ chậm hơn nguyên khối",
+                "Ưu: cực kỳ dễ thiết kế số lớp; Nhược: không sửa được lỗi",
+                "Ưu: không cần phần cứng; Nhược: chỉ chạy đơn chương trình"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 45,
+              "explanation": "Slide trang 45: Cấu trúc phân lớp có ưu điểm chia nhỏ chức năng, dễ sử dụng, dễ sửa lỗi; nhược điểm là khó thiết kế (xác định số lớp, phân chia thành phần chức năng mỗi lớp) và tốc độ chậm hơn cấu trúc nguyên khối.",
+              "tip": "Phân lớp: Dễ sửa lỗi (vì chia nhỏ) nhưng Khó thiết kế (chia mấy tầng?) và Chậm hơn nguyên khối."
+            },
+            {
+              "id": "C1_36",
+              "question": "Mô tả nào sau đây chính xác về nguyên lý hoạt động của cấu trúc vi nhân (Microkernel - Slide trang 46, Câu 2.4)?",
+              "options": [
+                "Đưa toàn bộ quản lý tệp, quản lý mạng và trình ứng dụng gộp chung vào trong nhân",
+                "Nhân kích thước nhỏ chỉ chứa chức năng quan trọng nhất; các chức năng khác đặt ở module riêng và nhân đóng vai trò trung gian liên lạc",
+                "Loại bỏ hoàn toàn nhân khỏi bộ nhớ RAM sau khi khởi động xong",
+                "Mỗi chức năng chỉ giao tiếp với lớp kề ngay dưới nó theo thứ tự cứng"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 30,
+              "explanation": "Slide trang 46 & Câu 2.4: Cấu trúc vi nhân có nhân kích thước nhỏ chỉ chứa các chức năng quan trọng nhất; các chức năng còn lại đặt vào module riêng (chạy ở chế độ đặc quyền hoặc người dùng). Khi ứng dụng có yêu cầu, nhân chuyển cho module tương ứng xử lý và nhận lại kết quả.",
+              "tip": "Vi nhân = Nhân siêu nhỏ làm 'bưu điện trung gian' điều phối các module quản lý tệp, mạng... đứng bên ngoài."
+            },
+            {
+              "id": "C1_37",
+              "question": "Khi so sánh cả ba kiểu cấu trúc HĐH (Nguyên khối, Phân lớp, Vi nhân), nhận định nào sau đây SAI?",
+              "options": [
+                "Cả cấu trúc phân lớp và cấu trúc vi nhân đều có tốc độ chậm hơn cấu trúc nguyên khối",
+                "Cấu trúc vi nhân có ưu điểm là mềm dẻo và an toàn",
+                "Cấu trúc nguyên khối mềm dẻo và dễ thêm bớt thành phần hơn cấu trúc vi nhân",
+                "Cấu trúc phân lớp giúp chia nhỏ chức năng và dễ sửa lỗi hơn cấu trúc nguyên khối"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 45,
+              "explanation": "Cấu trúc nguyên khối KHÔNG mềm dẻo và rất khó sửa đổi/thêm bớt thành phần (thêm bớt ảnh hưởng toàn hệ thống), trong khi cấu trúc vi nhân nổi bật về sự mềm dẻo và an toàn. Do đó phát biểu nguyên khối mềm dẻo hơn vi nhân là SAI.",
+              "tip": "Tốc độ: Nguyên khối thắng. An toàn & Mềm dẻo: Vi nhân thắng. Chia tầng rõ ràng dễ gỡ lỗi từng tầng: Phân lớp."
+            },
+            {
+              "id": "C1_38",
+              "question": "Theo phần 'Một số HĐH cụ thể' (Slide trang 48–52), ghép nối thông tin nào sau đây ĐÚNG?",
+              "options": [
+                "MINIX do Linus Torvalds viết năm 1991 dựa trên Windows NT",
+                "UNIX được lập trình lại bằng ngôn ngữ C năm 1973; MINIX dùng kiến trúc micro-kernel; LINUX phát triển từ MINIX năm 1991; MS-DOS không hỗ trợ bảo mật và đa tiến trình",
+                "MS-DOS là hệ điều hành đa nhiệm đầu tiên hỗ trợ bảo mật mạnh mẽ và xử lý mạng phân tán",
+                "Windows NT phát hành năm 1969 và không có giao diện đồ họa"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 45,
+              "explanation": "Slide trang 48–52: UNIX (1969, viết lại bằng C năm 1973 bởi Ken Thompson), MINIX (tựa Unix, kiến trúc micro-kernel, Andrew S. Tanenbaum tạo cho giáo dục), LINUX (Linus Torvalds tạo năm 1991 từ MINIX), MS-DOS (đơn giản, không bảo mật/mạng/nhiều tiến trình), Windows NT (1993, đa nhiệm, mạng, bảo mật, GUI).",
+              "tip": "Mốc nhanh: UNIX (C, 1973) -> MINIX (micro-kernel, giáo dục) -> LINUX (1991, từ MINIX); MS-DOS (không đa nhiệm/bảo mật) -> Windows NT (1993, có đủ)."
+            }
+          ]
+        },
+        {
+          "id": "c1-p7",
+          "name": "Phần 1.7: Ôn tập tổng hợp Chương 1 (Mức độ Trung bình – Đổi góc nhìn)",
+          "questions": [
+            {
+              "id": "C1_39",
+              "question": "Một ứng dụng soạn thảo văn bản cần ghi nội dung xuống file trên ổ đĩa cứng. Theo mô hình phân tầng, dịch vụ vào/ra và cơ chế bảo vệ hai chế độ thực thi, luồng xử lý nào sau đây ĐÚNG?",
+              "options": [
+                "Ứng dụng ở chế độ người dùng gửi lệnh trực tiếp tới từng sector đĩa cứng để bỏ qua trung gian cho nhanh",
+                "Ứng dụng ở chế độ người dùng gọi lời gọi hệ thống (qua thư viện hệ thống), chuyển sang chế độ nhân để HĐH dùng trình điều khiển (driver) thực hiện ghi đĩa rồi trả về",
+                "Nhân hệ điều hành chuyển về chế độ người dùng để chương trình tự tắt toàn bộ ngắt và ghi dữ liệu",
+                "Hệ thống thông dịch lệnh (`bash`/`command`) trực tiếp tạo bộ nhớ ảo trên đĩa quang rồi sao chép vào BIOS"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 45,
+              "explanation": "Ứng dụng chạy ở User mode không được phép truy cập phần cứng trực tiếp (Slide tr. 18, 41). Nó phải gọi system call thông qua thư viện hệ thống để chuyển sang Kernel mode; tại đây HĐH giao cho thành phần quản lý I/O dùng chương trình điều khiển (driver) ghi xuống đĩa an toàn.",
+              "tip": "Nhớ luồng liên kết 3 phần: Ứng dụng (User mode) -> System call -> Nhân/Driver (Kernel mode) -> Phần cứng đĩa."
+            },
+            {
+              "id": "C1_40",
+              "question": "Trên một máy tính chỉ có 1 CPU vật lý nhưng chạy đồng thời 5 ứng dụng khác nhau. Giải thích nào ĐÚNG với bản chất cơ chế 'máy ảo' và chức năng quản lý tài nguyên của HĐH?",
+              "options": [
+                "HĐH tạo cho các chương trình các tài nguyên ảo (mô phỏng tài nguyên thực bằng phần mềm) nên số lượng tài nguyên ảo có thể lớn hơn tài nguyên thực, đồng thời bảo vệ không để chúng xâm phạm nhau",
+                "Chỉ chương trình mở đầu tiên được cấp máy ảo, còn 4 chương trình sau buộc phải chờ ngoài đĩa cho tới khi chương trình đầu kết thúc",
+                "HĐH tự động tạo thêm 4 bộ xử lý phần cứng để mỗi chương trình sở hữu một CPU thật riêng biệt",
+                "Số lượng tài nguyên ảo do HĐH tạo ra luôn bắt buộc nhỏ hơn hoặc bằng đúng 1 CPU thực"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 45,
+              "explanation": "Theo Slide tr. 11–13 & Câu 3.1: Máy ảo dùng phần mềm mô phỏng tài nguyên thực nên số lượng tài nguyên ảo CÓ THỂ LỚN HƠN tài nguyên thực; đồng thời chức năng quản lý tài nguyên bảo đảm các chương trình không xâm phạm vùng tài nguyên của nhau.",
+              "tip": "1 CPU thật vẫn phục vụ nhiều tiến trình nhờ 'CPU ảo'; tài nguyên ảo nhiều hơn tài nguyên thật và được cô lập bảo vệ."
+            },
+            {
+              "id": "C1_41",
+              "question": "Khi bật máy tính, BIOS kiểm tra phần cứng thành công nhưng sector đầu tiên của ổ đĩa chứa chương trình tải (bootloader) bị hỏng không đọc được. Điều gì xảy ra tiếp theo?",
+              "options": [
+                "BIOS tự biên dịch mã nguồn C để chạy giao diện người dùng mà không cần nạp hệ điều hành",
+                "Nhân hệ điều hành tự động chạy thẳng trên ổ cứng mà không cần đưa vào bộ nhớ chính (RAM)",
+                "Các thành phần cần thiết của hệ điều hành không thể được nạp vào RAM và HĐH không nhận được quyền điều khiển hệ thống",
+                "Thư viện hệ thống C sẽ tự khởi tạo bảng trang nhiều mức để thay thế hoàn toàn BIOS"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 45,
+              "explanation": "Theo Câu 3.2: BIOS chỉ đọc và chạy bootloader tại vị trí xác định trên bộ nhớ ngoài (như sector đầu ổ cứng). Chính bootloader mới là chương trình làm nhiệm vụ nạp HĐH vào RAM và chuyển quyền điều khiển cho HĐH; nếu bootloader hỏng thì HĐH không thể được nạp.",
+              "tip": "Bootloader là 'cầu nối' duy nhất từ BIOS sang HĐH trong RAM — mất bootloader thì BIOS không tự nạp nổi HĐH."
+            },
+            {
+              "id": "C1_42",
+              "question": "So sánh ba khái niệm: (1) Lời gọi hệ thống (System call), (2) Thư viện hệ thống và (3) Hệ thống thông dịch lệnh (`bash`/`command`), nhận định nào chính xác nhất?",
+              "options": [
+                "Cả ba đều là tên gọi khác nhau của phần nhân chạy vĩnh viễn ở chế độ đặc quyền để quản lý ổ cứng",
+                "Lời gọi hệ thống là giao diện lập trình cho ứng dụng yêu cầu dịch vụ HĐH; thư viện hệ thống gói sẵn các hàm gọi chúng; còn hệ thống thông dịch lệnh hiểu và xử lý chỉ thị của người dùng",
+                "Hệ thống thông dịch lệnh chỉ dành cho lập trình viên C gọi `write()`, còn `printf()` là giao diện dòng lệnh duy nhất của Windows",
+                "Thư viện hệ thống là tầng thấp hơn phần cứng, làm nhiệm vụ đọc BIOS khi khởi động máy"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 45,
+              "explanation": "Tổng hợp Slide tr. 22–23 & tr. 38: System call là giao diện lập trình (VD `write()`); thư viện hệ thống (VD Standard C library chứa `printf()`) giúp gọi system call dễ dàng; còn hệ thống thông dịch lệnh (`bash`, `command`) thuộc thành phần Giao diện với người dùng.",
+              "tip": "Phân vai rõ ràng: User gõ lệnh -> Thông dịch lệnh; App cần dịch vụ -> Thư viện hệ thống -> System call."
+            },
+            {
+              "id": "C1_43",
+              "question": "Xét lịch sử phát triển các mô hình HĐH theo mục tiêu khắc phục nhược điểm của thế hệ trước, chuỗi tiến hóa nào sau đây ĐÚNG thứ tự và ĐÚNG vấn đề được giải quyết?",
+              "options": [
+                "Đa chương trình -> Xử lý theo mẻ (giảm chuyển đổi) -> Chia sẻ thời gian (tăng thời gian rỗi CPU)",
+                "Chưa có HĐH (nạp thủ công) -> Xử lý theo mẻ với Monitor (giảm thời gian chuyển đổi) -> Đa chương trình (tận dụng CPU khi chờ I/O) -> Chia sẻ thời gian (cho phép tương tác trực tiếp)",
+                "Chia sẻ thời gian -> Xử lý theo mẻ -> Đa chương trình (bỏ cơ chế ngắt và DMA)",
+                "Xử lý theo mẻ -> Chưa có HĐH -> Chia sẻ thời gian -> Đa chương trình"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 45,
+              "explanation": "Slide tr. 24–32: Thập niên 40–50 chưa có HĐH (làm thủ công) -> Mẻ với chương trình giám sát Monitor (tự động chuyển job tiếp theo) -> Đa chương trình (chuyển CPU sang việc khác khi chờ I/O) -> Chia sẻ thời gian (dùng lượng tử thời gian để tương tác trực tiếp, đáp ứng nhanh).",
+              "tip": "Chuỗi tiến hóa: Thủ công -> Mẻ (giảm chuyển đổi) -> Đa chương trình (giảm CPU rỗi) -> Chia sẻ thời gian (tương tác nhanh)."
+            },
+            {
+              "id": "C1_44",
+              "question": "Giả sử một máy tính được nạp sẵn nhiều chương trình vào RAM, nhưng phần cứng KHÔNG hỗ trợ vào/ra bằng ngắt (interrupt) và DMA. Vì sao máy tính này KHÔNG thể chạy đa chương trình hiệu quả?",
+              "options": [
+                "Vì thiếu ngắt và DMA nên RAM không thể lưu quá một chương trình cùng lúc",
+                "Vì không có DMA thì người dùng không thể gõ lệnh vào hệ thống thông dịch lệnh `bash`",
+                "Vì khi thiếu ngắt và DMA, CPU phải trực tiếp điều khiển quá trình truyền dữ liệu vào/ra nên không rảnh để chuyển sang chạy chương trình khác",
+                "Vì thiếu ngắt và DMA khiến hệ thống tự động chuyển thành kiến trúc vi nhân"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 45,
+              "explanation": "Theo Câu 1.3 & Slide tr. 28: Nếu không có khả năng vào/ra bằng ngắt và cơ chế DMA, chính CPU sẽ phải trực tiếp điều khiển quá trình vào/ra dữ liệu của chương trình hiện tại, khiến CPU vẫn bị trói vào I/O và không thể luân chuyển hiệu quả sang chương trình khác.",
+              "tip": "Ngắt + DMA giải phóng CPU khỏi việc canh chừng I/O -> CPU mới rảnh để nhảy sang tiến trình khác (đa chương trình)."
+            },
+            {
+              "id": "C1_45",
+              "question": "Người dùng nhấp mở hai cửa sổ độc lập của cùng một phần mềm trên đĩa; sau đó một cửa sổ bị treo vì đang cần tài nguyên máy in nhưng chờ mãi không được cấp. Nhận định nào sau đây ĐÚNG?",
+              "options": [
+                "Trong hệ thống chỉ có 1 chương trình tĩnh trên đĩa nhưng có 2 tiến trình động riêng biệt; tình huống chờ tài nguyên không được cấp là bế tắc thuộc phạm vi Quản lý tiến trình",
+                "Cả hai cửa sổ đều chỉ là 1 thực thể tĩnh duy nhất không được cấp phát bộ nhớ",
+                "Tình huống chờ tài nguyên không được cấp thuộc trách nhiệm xử lý của Hệ thống thông dịch lệnh",
+                "Tình huống trên chứng minh bộ nhớ ảo không hoạt động trong cấu trúc phân lớp"
+              ],
+              "correctIndex": 0,
+              "timeLimit": 45,
+              "explanation": "Theo Slide tr. 34–35 & Câu 3.3: Một chương trình (thực thể tĩnh trên đĩa) khi chạy thành nhiều bản sẽ tạo nhiều tiến trình (thực thể động được cấp CPU, bộ nhớ riêng). Hiện tượng chương trình cần tài nguyên nhưng chờ đợi không được cấp gọi là bế tắc, do thành phần Quản lý tiến trình giải quyết.",
+              "tip": "1 Chương trình tĩnh có thể sinh nhiều Tiến trình động; kẹt chờ tài nguyên = Bế tắc (Quản lý tiến trình lo)."
+            },
+            {
+              "id": "C1_46",
+              "question": "Khi một tiến trình vừa cần hệ điều hành **ánh xạ địa chỉ ảo sang địa chỉ thực**, vừa cần **tổ chức lưu trữ file kết quả vào thư mục trên bộ nhớ ngoài**, hai thành phần cơ bản nào của HĐH lần lượt đảm nhiệm?",
+              "options": [
+                "Quản lý hệ thống vào/ra và Quản lý tiến trình",
+                "Quản lý tiến trình và Hỗ trợ mạng, xử lý phân tán",
+                "Quản lý bộ nhớ và Quản lý hệ thống tệp",
+                "Giao diện với người dùng và Quản lý bộ nhớ"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 45,
+              "explanation": "Slide tr. 36–37 & Câu 3.3: Thành phần Quản lý bộ nhớ đảm nhiệm cấp phát, giải phóng, tạo bộ nhớ ảo và ánh xạ địa chỉ bộ nhớ ảo vào bộ nhớ thực; còn Quản lý hệ thống tệp đảm nhiệm tổ chức file, thư mục và ánh xạ chúng sang bộ nhớ ngoài.",
+              "tip": "Ánh xạ địa chỉ ảo <-> thực là Quản lý bộ nhớ; Ánh xạ file/thư mục <-> bộ nhớ ngoài là Quản lý hệ thống tệp."
+            },
+            {
+              "id": "C1_47",
+              "question": "Một chương trình đang chạy ở chế độ người dùng (User mode) cần thực hiện 4 thao tác: (1) Đọc đồng hồ thời gian thực, (2) Đặt giờ cho bộ định thời gian (timer), (3) Cấm các ngắt, (4) Cộng hai biến cục bộ. Nhóm thao tác nào BẮT BUỘC phải chuyển sang chế độ đặc quyền?",
+              "options": [
+                "(1), (2) và (3)",
+                "(2) và (3)",
+                "(1) và (4)",
+                "Cả (1), (2), (3) và (4)"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 45,
+              "explanation": "Theo bài tập Slide tr. 54: Đặt giờ cho timer (2) và Cấm các ngắt (3) phải chạy ở chế độ đặc quyền vì nếu người dùng tự sửa timer hoặc cấm ngắt thì HĐH mất khả năng thu hồi CPU. Ngược lại, đọc đồng hồ thời gian thực (1) và phép tính thông thường (4) không gây hại hệ thống nên chạy được ở User mode.",
+              "tip": "Bẫy kinh điển Slide tr. 54: Đọc clock KHÔNG cần đặc quyền, nhưng Đặt timer và Cấm ngắt BẮT BUỘC phải có đặc quyền!"
+            },
+            {
+              "id": "C1_48",
+              "question": "Một nhóm kỹ sư muốn thiết kế HĐH sao cho khi module quản lý mạng hoặc module tệp gặp sự cố thì không kéo sập cả nhân, đồng thời dễ thêm bớt module mới. Cấu trúc nào phù hợp nhất và hạn chế đi kèm là gì?",
+              "options": [
+                "Cấu trúc nguyên khối — hạn chế là tốc độ rất chậm vì quá nhiều lớp",
+                "Cấu trúc phân lớp — hạn chế là toàn bộ mã và dữ liệu nằm chung một không gian nhớ",
+                "Cấu trúc vi nhân (Microkernel) — hạn chế là tốc độ chậm hơn cấu trúc nguyên khối do nhân phải làm trung gian liên lạc giữa các module",
+                "Cấu trúc vi nhân (Microkernel) — hạn chế là hoàn toàn không an toàn và không mềm dẻo"
+              ],
+              "correctIndex": 2,
+              "timeLimit": 45,
+              "explanation": "Theo Slide tr. 46 & Câu 2.4: Cấu trúc vi nhân giữ nhân thật nhỏ và đẩy các chức năng khác ra các module riêng nên rất mềm dẻo, an toàn và dễ mở rộng; tuy nhiên vì mọi yêu cầu phải đi qua nhân làm trung gian liên lạc nên tốc độ chậm hơn cấu trúc nguyên khối.",
+              "tip": "Cần 'an toàn + mềm dẻo + dễ thêm bớt module' -> chọn Vi nhân (nhưng chấp nhận chậm hơn Nguyên khối)."
+            },
+            {
+              "id": "C1_49",
+              "question": "Trong một HĐH thiết kế theo cấu trúc phân lớp từ tầng thấp đến tầng cao (`L0 -> L1 -> L2 -> L3 -> L4`), phát biểu nào ĐÚNG về quy tắc hoạt động và đặc điểm của kiến trúc này?",
+              "options": [
+                "Tầng `L4` có thể gọi trực tiếp dịch vụ của tầng `L1` để đạt tốc độ nhanh ngang cấu trúc nguyên khối",
+                "Mỗi lớp chỉ liên lạc với lớp kề trên và kề dưới, đồng thời chỉ sử dụng dịch vụ của lớp ngay bên dưới nên dễ sửa lỗi nhưng khó thiết kế số lớp và chậm hơn nguyên khối",
+                "Lớp dưới sử dụng dịch vụ của lớp trên để điều khiển phần cứng",
+                "Mọi lớp dùng chung một không gian nhớ duy nhất nên không thể sửa đổi riêng lẻ"
+              ],
+              "correctIndex": 1,
+              "timeLimit": 45,
+              "explanation": "Theo Slide tr. 45 & Câu 2.6: Trong cấu trúc phân lớp, mỗi lớp chỉ liên lạc với lớp kề trên/kề dưới và chỉ dùng dịch vụ của lớp ngay bên dưới. Nhờ chia nhỏ chức năng nên dễ sử dụng, dễ sửa lỗi; nhược điểm là khó xác định số lớp/chức năng từng lớp và tốc độ chậm hơn nguyên khối.",
+              "tip": "Phân lớp không cho 'gọi nhảy cóc': chỉ dùng dịch vụ lớp NGAY BÊN DƯỚI -> dễ gỡ lỗi từng lớp nhưng tốn chi phí chuyển tầng."
+            },
+            {
+              "id": "C1_50",
+              "question": "Khi tổng kết đặc điểm của các hệ điều hành cụ thể trong Slide Chương 1 (UNIX, MINIX, LINUX, MS-DOS, Windows NT), phát biểu nào sau đây SAI?",
+              "options": [
+                "UNIX ra đời năm 1969 và được Ken Thompson viết lại bằng ngôn ngữ C năm 1973",
+                "MINIX dùng kiến trúc vi nhân (micro-kernel) phục vụ giáo dục và là nền tảng để Linus Torvalds tạo ra LINUX năm 1991",
+                "Windows NT (1993) là hệ điều hành đa nhiệm có giao diện đồ họa, hỗ trợ mạng và chú trọng bảo mật",
+                "MS-DOS hỗ trợ đa tiến trình, xử lý mạng phân tán và cung cấp dịch vụ bảo mật mạnh hơn Windows NT"
+              ],
+              "correctIndex": 3,
+              "timeLimit": 45,
+              "explanation": "Slide tr. 15 & tr. 48–52 nêu rõ: MS-DOS là hệ điều hành đơn giản, không hỗ trợ bảo mật, mạng và không hỗ trợ nhiều tiến trình; trái lại Windows NT (1993) mới là hệ điều hành đa nhiệm, có mạng, GUI và rất chú trọng bảo mật.",
+              "tip": "Thấy 'MS-DOS hỗ trợ đa tiến trình / bảo mật mạnh' -> chắc chắn là câu SAI!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
